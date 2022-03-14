@@ -15,10 +15,29 @@ Felt | Obligatorisk | Type | Længde | Beskrivelse
 --- | --- | --- | --- | --- 
 titel | x | Text | 45 | 
 beskrivelse |  | Text |  | linjeskift er tilladt
-handlingsLink |  | Link |  | Dato og tidspunkt for hvornår informationen er gyldig fra og til. 
+handlingsLink |  | [Link](link) |  | Dato og tidspunkt for hvornår informationen er gyldig fra og til. 
 
 ## Sag
 
 ## Frist
 
 ## Tilladelse
+
+## Tilladelse
+
+## Tilladelse
+
+## Tilladelse
+
+## Link
+Felt | Obligatorisk | Type | Længde | Beskrivelse
+--- | --- | --- | --- | --- 
+url | x | URL | 2048 | URL kan både være en absolut eller en relativ URL. Hvis den er relativ er den relativ til Virk. Hvis man vil linke til Virk-indhold, skal URL'en være relativ.
+titel | x | Text | 50 | 
+ariaLabel |  | Text | 140 | Hvis ikke angivet så benyttes titel
+
+## ErDuOppe
+Felt | Obligatorisk | Type | Længde | Beskrivelse
+--- | --- | --- | --- | --- 
+tidspunkt | x | Timestamp |  | Hvis endpoint er oppe retuneres den tid som servicen har
+serviceNavn |  | Text |  | Projektnavnet på end-pointet
