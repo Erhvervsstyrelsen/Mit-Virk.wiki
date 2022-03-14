@@ -1,8 +1,12 @@
-# Definitioner
+## Definitioner
+Her angives hvad de forskellige typer repræsenteres.
 Type | Udseende
---- | --- | --- | --- | --- 
+--- | --- 
 Text | Dette er en tekst streng
 Timestamp | 2022-04-03T18:42:08.497+05:30
+
+# Typer
+Mit Virk består af nogle forskellige former for typer og undertyper, deres struktur er beskrevet nedenfor.
 
 ## Information
 _Information er fælles for alle og er automatisk en del af alle informationstyper ([Besked](#besked), [Sag](#sag), [Frist](#frist) og [Tilladelse](#tilladelse))_
