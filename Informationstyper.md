@@ -1,13 +1,19 @@
+# Definitioner
+Type | Udseende
+--- | --- | --- | --- | --- 
+Text | Dette er en tekst streng
+Timestamp | 2022-04-03T18:42:08.497+05:30
+
 ## Information
-_Information er fælles for alle informationstyper ([Besked](#besked), Sag, Frist og Tilladelse)_
+_Information er fælles for alle og er automatisk en del af alle informationstyper ([Besked](#besked), [Sag](#sag), [Frist](#frist) og [Tilladelse](#tilladelse))_
 
 Felt | Obligatorisk | Type | Længde | Beskrivelse
 --- | --- | --- | --- | --- 
 id |  | Text | 100 | Myndighedens eget id for informationen. Bruges af myndigheden hvis de vil overskrive data på en allerede eksisterende information. Id skal kun være unikt pr informationstype. Hvis myndigheden ikke angivet et id, så system genereres der et UUID som sættes på informationen.
-system |  | System |  | Intern information sat af VO. Må ikke findes i den indkomne information.
+system |  | [System](#system) |  | Intern information sat af VO. Må ikke findes i den indkomne information.
 gyldighedsperiode |  | [Gyldighedsperiode](#gyldighedsperiode) |  | Dato og tidspunkt for hvornår informationen er gyldig fra og til. 
 myndighed |  | [Myndighed](#myndighed) | | Afsender myndighed
-primaerPart |  | PrimaerPart | | Den part som denne information er tiltænkt.
+primaerPart |  | [PrimaerPart](#primaerpart) | | Den part som denne information er tiltænkt.
 informationsGruppe |  | Text | 50 | En måde at grupper informationstyper sammen i en gruppe. F.eks. 'ERST_START_VIRKSOMHED'. Benyttes af Virk Guidemotor til at afslutte et trin i et guidet forløb.
 
 ## Besked
