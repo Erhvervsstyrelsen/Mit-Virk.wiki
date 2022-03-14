@@ -15,7 +15,7 @@ Felt | Obligatorisk | Type | Længde | Beskrivelse
 --- | --- | --- | --- | --- 
 titel | x | Text | 45 | 
 beskrivelse |  | Text |  | linjeskift er tilladt
-handlingsLink |  | [Link](link) |  | Dato og tidspunkt for hvornår informationen er gyldig fra og til. 
+handlingsLink |  | [Link](#link) |  | Dato og tidspunkt for hvornår informationen er gyldig fra og til. 
 
 ## Sag
 
