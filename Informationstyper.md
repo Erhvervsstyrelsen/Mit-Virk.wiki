@@ -1,5 +1,5 @@
 ## Information
-_Information er fælles for alle informationstyper (Besked, Sag, Frist og Tilladelse)_
+_Information er fælles for alle informationstyper ([Besked](#besked), Sag, Frist og Tilladelse)_
 
 Felt | Obligatorisk | Type | Længde | Beskrivelse
 --- | --- | --- | --- | --- 
@@ -9,3 +9,11 @@ gyldighedsperiode |  | Gyldighedsperiode |  | Dato og tidspunkt for hvornår inf
 myndighed |  | Myndighed | | Afsender myndighed
 primaerPart |  | PrimaerPart | | Den part som denne information er tiltænkt.
 informationsGruppe |  | Text | 50 | En måde at grupper informationstyper sammen i en gruppe. F.eks. 'ERST_START_VIRKSOMHED'. Benyttes af Virk Guidemotor til at afslutte et trin i et guidet forløb.
+
+## [Besked][besked]
+
+## Sag
+
+## Frist
+
+## Tilladelse
