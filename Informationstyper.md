@@ -5,7 +5,7 @@ Felt | Obligatorisk | Type | Længde | Beskrivelse
 --- | --- | --- | --- | --- 
 id |  | Text | 100 | Myndighedens eget id for informationen. Bruges af myndigheden hvis de vil overskrive data på en allerede eksisterende information. Id skal kun være unikt pr informationstype. Hvis myndigheden ikke angivet et id, så system genereres der et UUID som sættes på informationen.
 system |  | System |  | Intern information sat af VO. Må ikke findes i den indkomne information.
-gyldighedsperiode |  | Gyldighedsperiode |  | Dato og tidspunkt for hvornår informationen er gyldig fra og til. 
+gyldighedsperiode |  | [Gyldighedsperiode](#gyldighedsperiode) |  | Dato og tidspunkt for hvornår informationen er gyldig fra og til. 
 myndighed |  | [Myndighed](#myndighed) | | Afsender myndighed
 primaerPart |  | PrimaerPart | | Den part som denne information er tiltænkt.
 informationsGruppe |  | Text | 50 | En måde at grupper informationstyper sammen i en gruppe. F.eks. 'ERST_START_VIRKSOMHED'. Benyttes af Virk Guidemotor til at afslutte et trin i et guidet forløb.
@@ -25,7 +25,11 @@ handlingsLink |  | [Link](#link) |  | Dato og tidspunkt for hvornår information
 
 ## Tilladelse
 
-## Tilladelse
+## Gyldighedsperiode
+Felt | Obligatorisk | Type | Længde | Beskrivelse
+--- | --- | --- | --- | --- 
+fraDato |  | Timestamp |  | Fra hvornår informationen er gyldig (Hvis ikke sat - så vis fra 'nu'). ('fraDato' skal være før 'tilDato')
+tilDato |  | Timestamp |  | Fra hvornår informationen er IKKE længer er gyldig (Hvis ikke sat - så vis den uendeligt) ('tilDato' skal være efter 'fraDato')
 
 ## Myndighed
 Felt | Obligatorisk | Type | Længde | Beskrivelse
