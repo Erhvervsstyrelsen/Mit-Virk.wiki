@@ -11,6 +11,11 @@ primaerPart |  | PrimaerPart | | Den part som denne information er tiltænkt.
 informationsGruppe |  | Text | 50 | En måde at grupper informationstyper sammen i en gruppe. F.eks. 'ERST_START_VIRKSOMHED'. Benyttes af Virk Guidemotor til at afslutte et trin i et guidet forløb.
 
 ## Besked
+Felt | Obligatorisk | Type | Længde | Beskrivelse
+--- | --- | --- | --- | --- 
+titel | x | Text | 45 | 
+beskrivelse |  | Text |  | linjeskift er tilladt
+handlingsLink |  | Link |  | Dato og tidspunkt for hvornår informationen er gyldig fra og til. 
 
 ## Sag
 
