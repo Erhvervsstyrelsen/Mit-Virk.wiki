@@ -32,7 +32,7 @@ Felt | Obligatorisk | Type | Længde | Beskrivelse
 --- | --- | --- | --- | --- 
 titel | x | Text | 70 |
 beskrivelse | x | Text | 140 | 	
-detaljeretBeskrivelse | Markdown | 1000 | Kun linjeskift og links er tilladt i Markdown
+detaljeretBeskrivelse |  | Markdown | 1000 | Kun linjeskift og links er tilladt i Markdown
 handlingsLink |  | Link |  | 	
 sagsTilstand | x | Sagstilstand |  | 
 sagsNummer | x | Text | 100 | Myndighedens sagsnummer
