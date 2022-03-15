@@ -1,3 +1,8 @@
+## Regler
+Hvis myndigheden vil overskrive data på en allerede eksisterende information, skal de sende en ny med samme 'id'.
+Hvis myndighed har brug for at ikke længere få viste en information, så kan de løse det ved at indsender en ny besked med samme 'id' og sætter Gyldighedsperiode.tilDato til 'nu'.
+Hvis Gyldighedsperiode ikke er sat på en information, så er den uendelig.
+
 ## Definitioner
 Her angives hvad de forskellige typer repræsenteres.
 Type | Udseende
