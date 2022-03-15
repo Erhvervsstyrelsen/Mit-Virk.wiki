@@ -4,6 +4,8 @@ Type | Udseende
 --- | --- 
 Text | Dette er en tekst streng
 Timestamp | 2022-04-03T18:42:08.497+05:30
+Boolean | true eller false
+URL | Absolut: https://www.google.dk eller relativ: /her/
 
 # Typer
 Mit Virk består af nogle forskellige former for typer og undertyper, deres struktur er beskrevet nedenfor.
@@ -40,6 +42,14 @@ referenceSagsNummer |  | Text | 100 | Reference til en anden myndigheds sag
 fristDato |  | Timestamp | | 
 
 ## Frist
+Felt | Obligatorisk | Type | Længde | Beskrivelse
+--- | --- | --- | --- | --- 
+titel | x | Text | 70 |
+beskrivelse | x | Text | 140 | 	
+detaljeretBeskrivelse |  | Markdown | 1000 | Kun linjeskift og links er tilladt i Markdown
+handlingsLink |  | Link |  | 	
+fristDato | x | Timestamp | | 
+overskedet | x | Boolean | | Sættes til 'true' af myndigheden hvis Fristen er overskredet. (default: 'false')
 
 ## Tilladelse
 
