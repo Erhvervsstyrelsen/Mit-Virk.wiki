@@ -3,7 +3,7 @@ Denne guide giver et overblik over hvilke ting du som udvikler skal forholde dig
 Du får en step-by-step om hvilke forudsætninger og krav der er for at integrationen til Mit Virk, bliver successfuldt.
 
 ## IP Spærring
-Der er ikke opsat nogen form for IP spærring.
+Der er ikke opsat IP spærring.
 
 # Flow
 Nedenstående billede beskriver og viser flowet (de forskellige step), når der PUSH'es data ind i Mit Virk.
