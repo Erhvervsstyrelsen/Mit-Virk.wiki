@@ -12,6 +12,7 @@ Text | Dette er en tekst streng
 Timestamp | 2022-04-03T18:42:08.497+05:30
 Boolean | true eller false
 URL | Absolut: https://www.google.dk eller relativ: /her/
+Markdown | Tekst med enten "\n" og links
 
 # Typer
 Mit Virk består af nogle forskellige former for typer og undertyper, deres struktur er beskrevet nedenfor.
