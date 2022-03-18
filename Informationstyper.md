@@ -138,6 +138,24 @@ tidspunkt | x | Timestamp |  | Hvis endpoint er oppe retuneres den tid som servi
 serviceNavn |  | Text |  | Projektnavnet på end-pointet
 
 ## Tilladelse
+Felt | Obligatorisk | Type | Længde | Beskrivelse
+--- | --- | --- | --- | --- 
+titel | x | Text | 70 | 	Fx navn på tatoveringssted: "Tattoo Vesterbro" eller navn på autorisation: "Fuld autorisation som elinstallatørvirksomhed (EFUL-09654)"
+beskrivelse |  | Text | 140 | 
+detaljeretBeskrivelse |  | Markdown | 1000 | Kun linjeskift og links er tilladt i Markdown
+tilladelsesNummer |  | Text | 50 | f.eks. 'TAST-nummer'
+tilladelsesType |  | Text | 50 | 
+status |  | [Gyldighed](#gyldighed) |  | 
+godkendelsesDato |  | Timestamp |  | 
+udloebsDato |  | Timestamp |  | 
+paamindelsesDato |  | Timestamp |  | 
+handlingsLink |  | [Link](#link) |  | 
+personer |  | [Person](#person) |  | 
+personRedigerLink |  | [Link](#link) |  | 
+eksternPart |  | Text | 70 | 
+registreringsNummer |  | Text | 20 | Fx en nummerplade
+genparter |  | [Text] | 50 pr. tekst | 
+genpartRedigerLink |  | [Link](#link) |  | 
 
 ## Gyldighed (kun PULL)
 Enum | Brugervendt tekst
@@ -145,3 +163,11 @@ Enum | Brugervendt tekst
 KAN_FORNYES | Kan fornyes
 GYLDIG | Gyldig
 UDLOEBET | Udløbet
+
+## Person
+_En informationstype som til at beskrive personer ved visning af Autorisationer og Tilladelser._
+
+Felt | Obligatorisk | Type | Længde | Beskrivelse
+--- | --- | --- | --- | --- 
+navn | x | Text |  | Navn på personen
+rolle | x | Text |  | Personens rolle
