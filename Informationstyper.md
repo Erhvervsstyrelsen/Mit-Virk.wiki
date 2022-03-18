@@ -86,7 +86,7 @@ Felt | Obligatorisk | Type | Længde | Beskrivelse
 cvr | x | Text | 8 | Myndighedens CVR-nummer
 navn |  | Text | 200 | Hvis navn ikke er udfyldt, tages myndighedsnavnet fra ERTS-Dist
 
-## SagsTilstnad
+## SagsTilstand
 Felt | Obligatorisk | Type | Længde | Beskrivelse
 --- | --- | --- | --- | --- 
 tilstand | x | [Tilstand](#tilstand) |  | Intern tilstand som kan bruges af VO til at afgøre en sags tilstand maskinelt
