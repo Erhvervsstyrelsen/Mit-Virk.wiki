@@ -21,12 +21,12 @@ Til sidst laves der et tjek på payloaden, om den indeholder lovlig data. Det ka
 
 # Swagger
 En fuld oversigt over endpoints og datamodeller findes her: [Swagger](https://api.virk.dk/vo/v1/openapi)
-## Endpoints
-### Besked
+# Endpoints
+## Besked
 `https://api.virk.dk/vo/v1/besked`
-### Sag
+## Sag
 `https://api.virk.dk/vo/v1/sag`
-### Frist
+## Frist
 `https://api.virk.dk/vo/v1/frist`
-### Tilladelse
+## Tilladelse
 `https://api.virk.dk/vo/v1/tilladelse`
