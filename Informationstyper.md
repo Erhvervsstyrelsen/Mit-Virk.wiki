@@ -108,8 +108,8 @@ Felt | Obligatorisk | Type | Længde | Beskrivelse
 titel | x | Text | 70 |
 beskrivelse | x | Text | 140 |
 detaljeretBeskrivelse |  | Markdown | 1000 | Kun linjeskift og links er tilladt i Markdown
-handlingsLink |  | Link |  |
-sagsTilstand | x | Sagstilstand |  |
+handlingsLink |  | [Link](#link) |  |
+sagsTilstand | x | [Sagstilstand](#sagstilstand) |  |
 sagsNummer | x | Text | 100 | Myndighedens sagsnummer
 referenceSagsNummer |  | Text | 100 | Reference til en anden myndigheds sag
 fristDato |  | Timestamp | |
@@ -120,7 +120,7 @@ Felt | Obligatorisk | Type | Længde | Beskrivelse
 titel | x | Text | 70 |
 beskrivelse | x | Text | 140 |
 detaljeretBeskrivelse |  | Markdown | 1000 | Kun linjeskift og links er tilladt i Markdown
-handlingsLink |  | Link |  |
+handlingsLink |  | [Link](#link) |  |
 fristDato | x | Timestamp | |
 overskedet | x | Boolean | | Sættes til 'true' af myndigheden hvis Fristen er overskredet. (default: 'false')
 
@@ -157,7 +157,9 @@ registreringsNummer |  | Text | 20 | Fx en nummerplade
 genparter |  | [Text] | 50 pr. tekst | 
 genpartRedigerLink |  | [Link](#link) |  | 
 
-## Gyldighed (kun PULL)
+## Gyldighed
+_OBS: Kun for PULL._
+
 Enum | Brugervendt tekst
 --- | ---
 KAN_FORNYES | Kan fornyes
@@ -166,6 +168,7 @@ UDLOEBET | Udløbet
 
 ## Person
 _En informationstype som til at beskrive personer ved visning af Autorisationer og Tilladelser._
+_OBS: Kun for PULL._
 
 Felt | Obligatorisk | Type | Længde | Beskrivelse
 --- | --- | --- | --- | --- 
