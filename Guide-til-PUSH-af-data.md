@@ -106,11 +106,55 @@ En fuld oversigt over endpoints og datamodeller findes her: [Swagger](https://ap
 ```
 
 ## Java
-`
+```
+HttpRequest request = HttpRequest.newBuilder()
+    .uri(URI.create("https://api.pilot.virk.dk/vo/v1/besked"))
+    .header("Content-Type", "application/json")
+    .header("ssl-client-verify", "SUCCESS")
+    .method("POST", HttpRequest.BodyPublishers.ofString("{\n        \"id\": \"TUI-30714024-1646664363363\",\n        \"gyldighedsperiode\": {\n          \"fraDato\": \"2022-03-06T14:47:50.499Z\",\n          \"tilDato\": \"2022-03-10T14:47:50.499Z\"\n        },\n        \"primaerPart\": {\n          \"partType\": \"CVR\",\n          \"identifikator\": \"30714024\"\n        },\n        \"myndighed\": {\n          \"cvr\": \"10150817\"\n        },\n        \"titel\": \"suppe\",\n        \"beskrivelse\": \"test-beskrivelse-1\",\n        \"handlingsLink\": {\n          \"url\": \"www.dr.dk\",\n          \"titel\": \"DANMARKS RADIO\",\n          \"ariaLabel\": \"DANMARKS RADIO\"\n        }\n      }"))
+    .build();
 
-`
+HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+System.out.println(response.body());
+```
 
 ## Node.js
-`
+```
+const http = require("https");
 
-`
+const options = {
+  "method": "POST",
+  "hostname": "api.pilot.virk.dk",
+  "port": null,
+  "path": "/vo/v1/besked",
+  "headers": {
+    "Content-Type": "application/json",
+    "ssl-client-verify": "SUCCESS",
+    "Content-Length": "572"
+  }
+};
+
+const req = http.request(options, function (res) {
+  const chunks = [];
+
+  res.on("data", function (chunk) {
+    chunks.push(chunk);
+  });
+
+  res.on("end", function () {
+    const body = Buffer.concat(chunks);
+    console.log(body.toString());
+  });
+});
+
+req.write(JSON.stringify({
+  id: 'TUI-30714024-1646664363363',
+  gyldighedsperiode: {fraDato: '2022-03-06T14:47:50.499Z', tilDato: '2022-03-10T14:47:50.499Z'},
+  primaerPart: {partType: 'CVR', identifikator: '30714024'},
+  myndighed: {cvr: '10150817'},
+  titel: 'suppe',
+  beskrivelse: 'test-beskrivelse-1',
+  handlingsLink: {url: 'www.dr.dk', titel: 'DANMARKS RADIO', ariaLabel: 'DANMARKS RADIO'}
+}));
+req.end();
+```
