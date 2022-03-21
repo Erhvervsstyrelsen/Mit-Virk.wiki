@@ -35,7 +35,7 @@ En fuld oversigt over endpoints og datamodeller findes her: [Swagger](https://ap
 ## Curl
 
 ```curl --request POST \
-  --url https://api.pilot.virk.dk/vo/v1/besked \
+  --url https://api.virk.dk/vo/v1/besked \
   --header 'Content-Type: application/json' \
   --header 'ssl-client-verify: SUCCESS' \
   --data '{
@@ -62,9 +62,48 @@ En fuld oversigt over endpoints og datamodeller findes her: [Swagger](https://ap
 ```
 
 ## PHP
-`
+```
+<?php
+  $client = new http\Client;
+  $request = new http\Client\Request;
+  $body = new http\Message\Body;
+  $body->append('{
+    "id": "TUI-30714024-1646664363363",
+    "gyldighedsperiode": {
+      "fraDato": "2022-03-06T14:47:50.499Z",
+      "tilDato": "2022-03-10T14:47:50.499Z"
+    },
+    "primaerPart": {
+      "partType": "CVR",
+      "identifikator": "30714024"
+    },
+    "myndighed": {
+      "cvr": "10150817"
+    },
+    "titel": "suppe",
+    "beskrivelse": "test-beskrivelse-1",
+    "handlingsLink": {
+      "url": "www.dr.dk",
+      "titel": "DANMARKS RADIO",
+      "ariaLabel": "DANMARKS RADIO"
+    }
+  }');
 
-`
+  $request->setRequestUrl('https://api.virk.dk/vo/v1/besked');
+  $request->setRequestMethod('POST');
+  $request->setBody($body);
+
+  $request->setHeaders([
+    'Content-Type' => 'application/json',
+    'ssl-client-verify' => 'SUCCESS'
+  ]);
+ 
+  $client->enqueue($request)->send();
+  $response = $client->getResponse();
+
+  echo $response->getBody();
+?>
+```
 
 ## Java
 `
