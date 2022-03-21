@@ -19,6 +19,8 @@ _Grantlisten, er en liste af CVR-numre som har tilladelse til at pushe data ind 
 ## Validate payload
 Til sidst laves der et tjek på payloaden, om den indeholder lovlig data. Det kan fx være max længder, tjek af typer, tjek om de krævede felter eksisterer.
 
+Hvis alt går godt, og vi gemmer data'ene successfuldt, svarer servicen tilbage med en 201.
+
 # Swagger
 En fuld oversigt over endpoints og datamodeller findes her: [Swagger](https://api.virk.dk/vo/v1/openapi)
 # Endpoints
