@@ -37,6 +37,7 @@ En fuld oversigt over endpoints og datamodeller findes her: [Swagger](https://ap
 curl --request POST \
   --url https://api.virk.dk/vo/v1/besked \
   --header 'Content-Type: application/json' \
+  --cert <sti til certifikat>  \ 
   --data '{
     "id": "TUI-30714024-1646664363363",
     "gyldighedsperiode": {
