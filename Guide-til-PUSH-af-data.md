@@ -62,51 +62,41 @@ En fuld oversigt over endpoints og datamodeller findes her: [Swagger](https://ap
 ```
 
 ## PHP
-```
+```php
 <?php
-  $client = new http\Client;
-  $request = new http\Client\Request;
-  $body = new http\Message\Body;
-  $body->append('{
-    "id": "TUI-30714024-1646664363363",
-    "gyldighedsperiode": {
-      "fraDato": "2022-03-06T14:47:50.499Z",
-      "tilDato": "2022-03-10T14:47:50.499Z"
-    },
-    "primaerPart": {
-      "partType": "CVR",
-      "identifikator": "30714024"
-    },
-    "myndighed": {
-      "cvr": "10150817"
-    },
-    "titel": "suppe",
-    "beskrivelse": "test-beskrivelse-1",
-    "handlingsLink": {
-      "url": "www.dr.dk",
-      "titel": "DANMARKS RADIO",
-      "ariaLabel": "DANMARKS RADIO"
-    }
-  }');
 
-  $request->setRequestUrl('https://api.virk.dk/vo/v1/besked');
-  $request->setRequestMethod('POST');
-  $request->setBody($body);
+$curl = curl_init();
 
-  $request->setHeaders([
-    'Content-Type' => 'application/json',
-    'ssl-client-verify' => 'SUCCESS'
-  ]);
- 
-  $client->enqueue($request)->send();
-  $response = $client->getResponse();
+curl_setopt_array($curl, [
+  CURLOPT_URL => "https://dev2.virk.dk/graphql",
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_ENCODING => "",
+  CURLOPT_MAXREDIRS => 10,
+  CURLOPT_TIMEOUT => 30,
+  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+  CURLOPT_CUSTOMREQUEST => "POST",
+  CURLOPT_POSTFIELDS => "{\"query\":\"query MVFrist {\\n  mvFristCollection(service: \\\"regnskab\\\") {\\n    total\\n    items {\\n      id\\n      titel\\n    }\\n  }\\n}\",\"variables\":{\"limit\":20,\"skip\":0,\"service\":\"virksomhedsaendringer\"},\"operationName\":\"MVFrist\"}",
+  CURLOPT_HTTPHEADER => [
+    "Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdnIiOiIzMDcxNDAyNCIsImNuIjoiTXVzdGFmYSBIYWtpbWkiLCJvcmciOiJOSU5FQ09OU1VMVCBBL1MiLCJ1aWQiOiJDVlI6MzA3MTQwMjQtUklEOjQ0OTQxMzg1IiwibWFpbCI6Im11aEBuaW5lLmRrIiwiaXNuZW1pZGFkbWluaXN0cmF0b3IiOmZhbHNlLCJyb2xlcyI6WyJESUFfQURNSU4iLCJFUl9BRE1JTiIsIk1JVFZJUktfQ01TX0FETUlOIiwiVklSS19DTVNfQURNSU4iLCJWSVJLX01ZTkRJR0hFRCJdLCJjcmVkdHlwZSI6Ik1PQ0VTIiwic3ViIjoiQz1ESyxPPU5JTkVDT05TVUxUIEEvUyAvLyBDVlI6MzA3MTQwMjQsQ049TXVzdGFmYSBIYWtpbWksU2VyaWFsPUNWUjozMDcxNDAyNC1SSUQ6NDQ5NDEzODUiLCJpYXQiOjE2NDc4NTMzMTksImV4cCI6MTY0Nzg1NTExOSwiaWF0X3MiOiIyMDIyLTAzLTIxVDA5OjAxOjU5LjAwMFoiLCJleHBfcyI6IjIwMjItMDMtMjFUMDk6MzE6NTkuMDAwWiIsImF1ZCI6IlZpcmsiLCJpc3MiOiJWaXJrL05lbUxvZ2luIn0.e4jIjVEiWMU6qxTcZMDhnt01LLdahwseOQHhnfcxgZnD22rF9kibPGDUVsQM4MN_RbNh2Pna2IjsP8LK40LD3r6iXAeBdxGxpADEQT63Zk-QCdJki1LLHSifZNsWj167js_Z_nFFYfv3iYSAUlX2lpv7oP3qroWfgtXHAZMWtB9dl1WgTyYTlAfBffIbU2Fno0oj2xzUgF4qa0O4NJI63HglXlD5_80P6m8APYeuVplaUaBSHXTO7TgRcLABFD7j3UvmvyYw5TJDAzeyGHp0MikdjpE40I3vgm63ADd8h1fqsVIGkWvgz9FYsJJyx-9MJgJy7P2SGEaSdtIble8pQw",
+    "Content-Type: application/json"
+  ],
+]);
 
-  echo $response->getBody();
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}
 ?>
 ```
 
 ## Java
-```
+```java
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://api.virk.dk/vo/v1/besked"))
     .header("Content-Type", "application/json")
