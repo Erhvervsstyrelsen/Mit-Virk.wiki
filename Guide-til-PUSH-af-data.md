@@ -66,7 +66,7 @@ curl --request POST \
 $curl = curl_init();
 
 curl_setopt_array($curl, [
-  CURLOPT_URL => "https://api.pilot.virk.dk/vo/v1/besked",
+  CURLOPT_URL => "https://api.virk.dk/vo/v1/besked",
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_ENCODING => "",
   CURLOPT_MAXREDIRS => 10,
@@ -105,7 +105,7 @@ var axios = require("axios").default;
 
 var options = {
   method: 'POST',
-  url: 'https://api.pilot.virk.dk/vo/v1/besked',
+  url: 'https://api.virk.dk/vo/v1/besked',
   headers: {'Content-Type': 'application/json', 'ssl-client-verify': 'SUCCESS'},
   data: {
     id: 'TUI-30714024-1646664363363',
