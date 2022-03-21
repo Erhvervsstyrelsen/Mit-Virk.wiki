@@ -39,26 +39,27 @@ En fuld oversigt over endpoints og datamodeller findes her: [Swagger](https://ap
   --header 'Content-Type: application/json' \
   --header 'ssl-client-verify: SUCCESS' \
   --data '{
-        "id": "TUI-30714024-1646664363363",
-        "gyldighedsperiode": {
-          "fraDato": "2022-03-06T14:47:50.499Z",
-          "tilDato": "2022-03-10T14:47:50.499Z"
-        },
-        "primaerPart": {
-          "partType": "CVR",
-          "identifikator": "30714024"
-        },
-        "myndighed": {
-          "cvr": "10150817"
-        },
-        "titel": "suppe",
-        "beskrivelse": "test-beskrivelse-1",
-        "handlingsLink": {
-          "url": "www.dr.dk",
-          "titel": "DANMARKS RADIO",
-          "ariaLabel": "DANMARKS RADIO"
-        }
-      }'```
+    "id": "TUI-30714024-1646664363363",
+    "gyldighedsperiode": {
+      "fraDato": "2022-03-06T14:47:50.499Z",
+      "tilDato": "2022-03-10T14:47:50.499Z"
+    },
+    "primaerPart": {
+      "partType": "CVR",
+      "identifikator": "30714024"
+    },
+    "myndighed": {
+      "cvr": "10150817"
+    },
+    "titel": "suppe",
+    "beskrivelse": "test-beskrivelse-1",
+    "handlingsLink": {
+      "url": "www.dr.dk",
+      "titel": "DANMARKS RADIO",
+      "ariaLabel": "DANMARKS RADIO"
+    }
+ }'
+```
 
 ## PHP
 `
