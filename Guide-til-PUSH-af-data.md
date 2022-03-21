@@ -37,7 +37,6 @@ En fuld oversigt over endpoints og datamodeller findes her: [Swagger](https://ap
 curl --request POST \
   --url https://api.virk.dk/vo/v1/besked \
   --header 'Content-Type: application/json' \
-  --header 'ssl-client-verify: SUCCESS' \
   --data '{
     "id": "TUI-30714024-1646664363363",
     "gyldighedsperiode": {
@@ -75,8 +74,7 @@ curl_setopt_array($curl, [
   CURLOPT_CUSTOMREQUEST => "POST",
   CURLOPT_POSTFIELDS => "{\n        \"id\": \"TUI-30714024-1646664363363\",\n        \"gyldighedsperiode\": {\n          \"fraDato\": \"2022-03-06T14:47:50.499Z\",\n          \"tilDato\": \"2022-03-10T14:47:50.499Z\"\n        },\n        \"primaerPart\": {\n          \"partType\": \"CVR\",\n          \"identifikator\": \"30714024\"\n        },\n        \"myndighed\": {\n          \"cvr\": \"10150817\"\n        },\n        \"titel\": \"suppe\",\n        \"beskrivelse\": \"test-beskrivelse-1\",\n        \"handlingsLink\": {\n          \"url\": \"www.dr.dk\",\n          \"titel\": \"DANMARKS RADIO\",\n          \"ariaLabel\": \"DANMARKS RADIO\"\n        }\n      }",
   CURLOPT_HTTPHEADER => [
-    "Content-Type: application/json",
-    "ssl-client-verify: SUCCESS"
+    "Content-Type: application/json"
   ],
 ]);
 
@@ -91,7 +89,6 @@ curl_close($curl);
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://api.virk.dk/vo/v1/besked"))
     .header("Content-Type", "application/json")
-    .header("ssl-client-verify", "SUCCESS")
     .method("POST", HttpRequest.BodyPublishers.ofString("{\n        \"id\": \"TUI-30714024-1646664363363\",\n        \"gyldighedsperiode\": {\n          \"fraDato\": \"2022-03-06T14:47:50.499Z\",\n          \"tilDato\": \"2022-03-10T14:47:50.499Z\"\n        },\n        \"primaerPart\": {\n          \"partType\": \"CVR\",\n          \"identifikator\": \"30714024\"\n        },\n        \"myndighed\": {\n          \"cvr\": \"10150817\"\n        },\n        \"titel\": \"suppe\",\n        \"beskrivelse\": \"test-beskrivelse-1\",\n        \"handlingsLink\": {\n          \"url\": \"www.dr.dk\",\n          \"titel\": \"DANMARKS RADIO\",\n          \"ariaLabel\": \"DANMARKS RADIO\"\n        }\n      }"))
     .build();
 
@@ -106,7 +103,7 @@ var axios = require("axios").default;
 var options = {
   method: 'POST',
   url: 'https://api.virk.dk/vo/v1/besked',
-  headers: {'Content-Type': 'application/json', 'ssl-client-verify': 'SUCCESS'},
+  headers: {'Content-Type': 'application/json'},
   data: {
     id: 'TUI-30714024-1646664363363',
     gyldighedsperiode: {fraDato: '2022-03-06T14:47:50.499Z', tilDato: '2022-03-10T14:47:50.499Z'},
