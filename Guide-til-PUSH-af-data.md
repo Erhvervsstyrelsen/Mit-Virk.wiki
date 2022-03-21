@@ -119,7 +119,7 @@ System.out.println(response.body());
 ```
 
 ## Node.js
-```
+```javascript
 const http = require("https");
 
 const options = {
