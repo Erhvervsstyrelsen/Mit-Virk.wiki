@@ -24,7 +24,7 @@ I beskeden gør styrelsen virksomhederne opmærksomme på, at der nu er åbent f
 
 Hvis virksomheden indberetter sit co2-regnskab inden fristen den 1. juni, sender styrelsen en ny meddelelse med samme ID som den oprindelige meddelelse, men hvor ”Gyldig til” datoen er sat til dag dato. Så vises beskeden ikke længere for virksomheden på Mit Virk.
 
-**Kode**
+**Data**
 ```json
 {
   "id": "99999999-Besked-1647939617022",
