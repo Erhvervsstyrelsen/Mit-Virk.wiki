@@ -48,3 +48,6 @@ Hvis virksomheden indberetter sit co2-regnskab inden fristen den 1. juni, sender
   }
 }
 ```
+
+**Visuelt**
+![Brugerrejse 1 - Besked](https://github.com/Erhvervsstyrelsen/Mit-Virk/blob/main/brugerrejse_1_part_1.png)
