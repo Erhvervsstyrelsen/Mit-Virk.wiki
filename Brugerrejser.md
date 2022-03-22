@@ -14,6 +14,7 @@ Styrelsen for Grøn omstilling er ansvarlig for at modtage og offentliggøre vir
 
 Styrelsen gennemfører følgende forløb for opnå de ønskede resultater.
 
+
 _Besked_
 
 Der er åbent for indberetning af regnskabet fra den 1. februar. Styrelsen sender en meddelelse af typen Besked til Mit Virk den 1. januar. Meddelelsen har en gyldighedsperiode der løber fra 1. februar til 1. juni, og derfor vises beskeden på Mit Virk fra 1. februar.
