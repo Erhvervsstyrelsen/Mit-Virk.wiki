@@ -16,8 +16,6 @@ Styrelsen gennemfører følgende forløb for opnå de ønskede resultater.
 
 ### Part 1 - Besked
 
-_Besked_
-
 Der er åbent for indberetning af regnskabet fra den 1. februar. Styrelsen sender en meddelelse af typen Besked til Mit Virk den 1. januar. Meddelelsen har en gyldighedsperiode der løber fra 1. februar til 1. juni, og derfor vises beskeden på Mit Virk fra 1. februar.
 
 I beskeden gør styrelsen virksomhederne opmærksomme på, at der nu er åbent for indberetning af co2-regnskab, og at fristen for indberetning er 1. juni. Der linkes også til indberetningsløsningen for co2-regnskab. Virksomheden kan se beskeden på overblikssiden på Mit Virk.
@@ -52,10 +50,19 @@ Hvis virksomheden indberetter sit co2-regnskab inden fristen den 1. juni, sender
 **Visuelt**
 ![Brugerrejse 1 - Besked](https://github.com/Erhvervsstyrelsen/Mit-Virk/blob/main/brugerrejse_1_part_1.png)
 
-_Frist_
+### Part 2 - Frist
 
 Den 1. april (to måneder før fristdato) skal virksomhederne kunne se en frist på Mit Virk. Styrelsen sender en meddelelse af typen Frist til Mit Virk den 1. januar. Meddelelsen har en gyldighedsperiode der løber fra 1. april til 1. juni, og derfor vises fristen på Mit Virk fra 1. april. Fristen indeholder fristdato, beskrivelse af hvad det drejer sig om og et link til indberetningsløsningen. Virksomheden kan se fristen under ”Aktiviteter der afventer virksomhed” på Mit Virk.
 
 Hvis virksomheden ikke har indsendt regnskabet den 1. juni, sender styrelsen en ny meddelelse af typen Frist med samme ID som den oprindelige meddelelse. Fristen er nu markeret som overskredet, og beskrivelsen af hvad det drejer sig om indeholder nu konsekvenser af for sen indberetning. Virksomheden kan se den overskredne frist under ”Aktiviteter der afventer virksomhed” på Mit Virk.
 
 Virksomheden indberetter nu sit co2-regnskab, og styrelsen sender en ny meddelelse af typen Frist med samme ID som den oprindelige meddelelse, men hvor ”Gyldig til” datoen er sat til dag dato. Så vises (den overskredne) frist ikke længere for virksomheden på Mit Virk. 
+
+## Rejse 2: Virksomheder ansøger om tilladelse til kørsel med alternativt grønt brændstof
+**_Baggrund_**
+
+Styrelsen for Grøn omstilling er ansvarlig for at virksomheder, der har køretøjer, som anvender alternative grønne brændstoffer, har en tilladelse til dette. Virksomhederne ansøger styrelsen om tilladelser, og skal kunne fremvise tilladelsen til politiet på forlangende. Eksterne certificerede aktører (f.eks. Teknologisk Institut) kontrollerer at tilladelsens betingelser overholdes. Styrelsen ønsker at virksomhederne kan følge med i behandlingen af deres ansøgning, så de bidrager til at få sagen fuldt oplyst. Styrelsen ønsker også at virksomhederne efterfølgende kan deres tilladelse(er) og holde øje med, hvornår de udløber. 
+
+**_Forløb_**
+
+Styrelsen gennemfører følgende forløb for opnå de ønskede resultater.
