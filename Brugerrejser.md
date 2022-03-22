@@ -35,7 +35,8 @@ Hvis virksomheden indberetter sit co2-regnskab inden fristen den 1. juni, sender
     "identifikator": "10150817"
   },
   "myndighed": {
-    "cvr": "99999999"
+    "cvr": "99999999",
+    "navn": "Styrelsen for Grøn Omstilling"
   },
   "titel": "Indberetning af CO2-regnskab",
   "beskrivelse": "Der er nu åbent for indberetning af CO2-regnskab for 2021. Frist: 1. juni 2022",
