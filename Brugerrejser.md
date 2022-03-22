@@ -27,8 +27,8 @@ Hvis virksomheden indberetter sit co2-regnskab inden fristen den 1. juni, sender
 {
   "id": "99999999-Besked-1647939617022",
   "gyldighedsperiode": {
-    "fraDato": "2022-02-01T00:00:00.0Z",
-    "tilDato": "2022-06-01T00:00:00.0Z"
+    "fraDato": "2022-02-01T00:00:00.000Z",
+    "tilDato": "2022-06-01T00:00:00.000Z"
   },
   "primaerPart": {
     "partType": "CVR",
@@ -58,6 +58,31 @@ Den 1. april (to måneder før fristdato) skal virksomhederne kunne se en frist 
 Hvis virksomheden ikke har indsendt regnskabet den 1. juni, sender styrelsen en ny meddelelse af typen Frist med samme ID som den oprindelige meddelelse. Fristen er nu markeret som overskredet, og beskrivelsen af hvad det drejer sig om indeholder nu konsekvenser af for sen indberetning. Virksomheden kan se den overskredne frist under ”Aktiviteter der afventer virksomhed” på Mit Virk.
 
 Virksomheden indberetter nu sit co2-regnskab, og styrelsen sender en ny meddelelse af typen Frist med samme ID som den oprindelige meddelelse, men hvor ”Gyldig til” datoen er sat til dag dato. Så vises (den overskredne) frist ikke længere for virksomheden på Mit Virk. 
+
+**Data**
+```json
+{
+  "id": "99999999-Frist-1647942128403",
+  "primaerPart": {
+    "partType": "CVR",
+    "identifikator": "10150817"
+  },
+  "myndighed": {
+    "cvr": "99999999",
+    "navn": "Styrelsen for Grøn Omstilling"
+  },
+  "titel": "CO2-regnskab",
+  "beskrivelse": "Indberetning af CO2-regnskab for 2021",
+  "handlingsLink": {
+    "url": "https://sgo.dk/co2-regnskab/indberet",
+    "titel": "Indberet CO2-regnskab",
+    "ariaLabel": "Indberet CO2-regnskab"
+  },
+  "detaljeretBeskrivelse": "[Se tidligere CO2-regnskaber](https://sgo.dk/co2-regnskaber)\\nFor support ring +45 12 34 56 78",
+  "fristDato": "2022-06-01T00:00:00.000Z",
+  "overskredet": false
+}
+```
 
 ## Rejse 2: Virksomheder ansøger om tilladelse til kørsel med alternativt grønt brændstof
 **_Baggrund_**
