@@ -23,3 +23,28 @@ Der er åbent for indberetning af regnskabet fra den 1. februar. Styrelsen sende
 I beskeden gør styrelsen virksomhederne opmærksomme på, at der nu er åbent for indberetning af co2-regnskab, og at fristen for indberetning er 1. juni. Der linkes også til indberetningsløsningen for co2-regnskab. Virksomheden kan se beskeden på overblikssiden på Mit Virk.
 
 Hvis virksomheden indberetter sit co2-regnskab inden fristen den 1. juni, sender styrelsen en ny meddelelse med samme ID som den oprindelige meddelelse, men hvor ”Gyldig til” datoen er sat til dag dato. Så vises beskeden ikke længere for virksomheden på Mit Virk.
+
+**Kode**
+```json
+{
+  "id": "99999999-Besked-1647939617022",
+  "gyldighedsperiode": {
+    "fraDato": "2022-02-01T00:00:00.0Z",
+    "tilDato": "2022-06-01T00:00:00.0Z"
+  },
+  "primaerPart": {
+    "partType": "CVR",
+    "identifikator": "10150817"
+  },
+  "myndighed": {
+    "cvr": "99999999"
+  },
+  "titel": "Indberetning af CO2-regnskab",
+  "beskrivelse": "Der er nu åbent for indberetning af CO2-regnskab for 2021. Frist: 1. juni 2022",
+  "handlingsLink": {
+    "url": "https://sgo.dk/co2-regnskab/indberet",
+    "titel": "Indberet CO2-regnskab",
+    "ariaLabel": "Indberet CO2-regnskab"
+  }
+}
+```
