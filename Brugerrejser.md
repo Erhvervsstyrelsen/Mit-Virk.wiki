@@ -59,7 +59,7 @@ Hvis virksomheden ikke har indsendt regnskabet den 1. juni, sender styrelsen en 
 
 Virksomheden indberetter nu sit co2-regnskab, og styrelsen sender en ny meddelelse af typen Frist med samme ID som den oprindelige meddelelse, men hvor ”Gyldig til” datoen er sat til dag dato. Så vises (den overskredne) frist ikke længere for virksomheden på Mit Virk. 
 
-**Data**
+**Data - (overskredet er false)**
 ```json
 {
   "id": "99999999-Frist-1647942128403",
@@ -83,6 +83,21 @@ Virksomheden indberetter nu sit co2-regnskab, og styrelsen sender en ny meddelel
   "overskredet": false
 }
 ```
+
+**Visuelt - (overskredet er false)**
+![Brugerrejse 1 - Frist](https://github.com/Erhvervsstyrelsen/Mit-Virk/blob/main/brugerrejse_1_part_2.png)
+
+**Data - (overskredet er true)**
+```json
+{
+  "id": "99999999-Frist-1647942128403",
+  ...,
+  "overskredet": false
+}
+```
+
+**Visuelt - (overskredet er true)**
+![Brugerrejse 1 - Frist](https://github.com/Erhvervsstyrelsen/Mit-Virk/blob/main/brugerrejse_1_part_2_5.png)
 
 ## Rejse 2: Virksomheder ansøger om tilladelse til kørsel med alternativt grønt brændstof
 **_Baggrund_**
