@@ -23,6 +23,14 @@ Hvis alt går godt, og vi gemmer data'ene successfuldt, svarer servicen tilbage 
 
 # Swagger
 En fuld oversigt over endpoints og datamodeller findes her: [Swagger](https://api.virk.dk/vo/v1/openapi)
+
+# Miljøer
+## Produktion
+`https://api.virk.dk`
+
+## Test
+`https://api.pilot.virk.dk`
+
 # Endpoints
 ## Besked
 `https://api.virk.dk/vo/v1/besked`
