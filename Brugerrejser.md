@@ -260,6 +260,7 @@ Virksomheden vælger ikke at forny sin tilladelse, så den 1. marts sender styre
 }
 ```
 **Visuelt - (status er GYLDIG)**
+![Brugerrejse 2 - Tilladelse](https://github.com/Erhvervsstyrelsen/Mit-Virk/blob/main/brugerrejse_2_part_2.png)
 
 **Data - (status er KAN_FORNYES)**
 ```json
@@ -305,3 +306,4 @@ Virksomheden vælger ikke at forny sin tilladelse, så den 1. marts sender styre
 }
 ```
 **Visuelt - (status er KAN_FORNYES)**
+![Brugerrejse 2 - Tilladelse](https://github.com/Erhvervsstyrelsen/Mit-Virk/blob/main/brugerrejse_2_part_2_1.png)
