@@ -107,3 +107,49 @@ Styrelsen for Grøn omstilling er ansvarlig for at virksomheder, der har køret�
 **_Forløb_**
 
 Styrelsen gennemfører følgende forløb for opnå de ønskede resultater.
+
+### Part 1 - Sag
+
+Styrelsen modtager en ansøgning fra en virksomhed den 19. januar, og sagen oprettes i styrelsens sagssystem. Styrelsen sender en meddelelse af typen Sag til Mit Virk. Meddelelsen har ikke nogen gyldighedsperiode og vises straks, og indtil en ny meddelelse på samme ID fremsendes.
+
+Virksomheden kan nu se sagen under ”Aktiviteter” på Mit Virk. Sagen indeholder beskrivelse af, hvilken sag det er (eksempelvis sagsnummer) samt evt. andet info til virksomheden. Sagen har tilstanden OPRETTET og for virksomheden vises status som ”Modtaget”
+
+Den 20. januar tildeles sagen en sagsbehandler i styrelsen, og der sendes en ny meddelelse af typen Sag til Mit Virk med samme ID som den oprindelige meddelelse. I den nye meddelelse har sagen tilstanden AFVENTER_MYNDIGHED og for virksomheden vises status som ”Under behandling”. Meddelelsen overskriver den tidligere meddelelse og virksomheden kan nu se sagen under ”Aktiviteter” på Mit Virk, men med status ”Under behandling”.
+
+Sagsbehandleren i styrelsen gennemgår den indsendte ansøgning og finder ud af, at der mangler dokumentation for co2 udledningen på det alternative brændstof. Sagsbehandleren sender 7. februar anmodning om yderligere dokumentation til virksomhedens digitale postkasse og samtidig sender sagssystemet endnu en meddelelse af typen Sag til Mit Virk med samme ID som den oprindelige meddelelse.
+
+Sagen har tilstanden AFVENTER_PRIMAERPART, og vises nu for virksomheden med status ”Mangler dokumentation”. I beskrivelsen henvises til den digitale postkasse. Meddelelsen indeholder også en frist til den 17. februar for indsendelse af dokumentation. Sagen vises for virksomheden på Mit Virk både under ”Aktiviteter der afventer virksomhed” og ”Aktiviteter”. Fristen 17. februar vises.
+
+Den 17. februar modtager styrelsen den manglende dokumentation, og ansøgningen færdigbehandles og godkendes de følgende dage. Den 20. februar sender sagsbehandleren en godkendelse af ansøgningen til virksomhedens digitale postkasse og samtidig sender sagssystemet endnu en meddelelse af typen Sag til Mit Virk med samme ID som den oprindelige meddelelse. I den nye meddelelse har sagen tilstanden AFGJORT, og for virksomheden vises status som ”Godkendt”. Virksomheden kan nu se sagen under ”Aktiviteter” på Mit Virk, med status ”Godkendt”.
+
+Den 1. marts lukker styrelsen sagen, og der sendes en ny meddelelse af typen Sag til Mit Virk med samme ID som den oprindelige meddelelse. I den nye meddelelse har sagen tilstanden AFSLUTTET, Og sagen vises nu ikke længere for virksomheden på Mit Virk. 
+
+**Data - (sagstilstand er OPRETTET)**
+
+**Visuelt - (sagstilstand er OPRETTET)**
+
+**Data - (sagstilstand er AFVENTER_MYNDIGHED)**
+
+**Visuelt - (sagstilstand er AFVENTER_MYNDIGHED)**
+
+**Data - (sagstilstand er AFVENTER_PRIMAERPART)**
+
+**Visuelt - (sagstilstand er AFVENTER_PRIMAERPART)**
+
+**Data - (sagstilstand er AFGJORT)**
+
+**Visuelt - (sagstilstand er AFGJORT)**
+
+**Data - (sagstilstand er AFSLUTTET)**
+
+**Visuelt - (sagstilstand er AFSLUTTET)**
+
+### Part 2 - Tilladelse
+
+**Data - (status er GYLDIG)**
+
+**Visuelt - (status er GYLDIG)**
+
+**Data - (status er KAN_FORNYES)**
+
+**Visuelt - (status er KAN_FORNYES)**
