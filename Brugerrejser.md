@@ -211,10 +211,97 @@ Sagen vises ikke, hvis sagstilstanden er sat til AFSLUTTET.
 
 ### Part 2 - Tilladelse
 
-**Data - (status er GYLDIG)**
+Styrelsen har nu givet tilladelse til at virksomhedens køretøj må anvende det alternative grønne brændstof. Tilladelsen er gældende fra 1. april 2022.
 
+Styrelsen sender den 1. marts en meddelelse af typen Tilladelse til Mit Virk. Meddelelsen har en gyldighedsperiode der løber fra 1. april 2022 til 1. marts 2024, og derfor vises tilladelsen på Mit Virk fra 1. april 2022 til 1. marts 2024 eller indtil der sendes endnu en meddelelse af typen Tilladelse med samme ID som den oprindelige meddelelse. I meddelelsen har tilladelsen statussen GYLDIG og for virksomheden vises status som ”Gyldig”.
+
+Tilladelsen vises for virksomheden på Mit Virk under ”Virksomhedens oplysninger – Tilladelser”. Visningen indeholder en række informationer til virksomheden om tilladelsen, herunder tilladelsesnummer, udløbsdato, bilens registreringsnummer, navnet på virksomhedens transportansvarlige samt link til at ændre transportansvarlig. Der oplyses også om, at kontrolinstansen er Teknologisk institut.
+
+Den 1. januar 2024 (to måneder før tilladelsen udløber) sender styrelsen en meddelelse af typen Tilladelse til Mit Virk med samme ID som den oprindelige meddelelse. I meddelelsen har tilladelsen nu status KAN_FORNYES og for virksomheden vises status som ”Kan fornys”. Meddelelsen er nu tilføjet et link til fornyelse af tilladelse, og linket udstilles for virksomheden på tilladelsen på Mit Virk.
+
+Virksomheden vælger ikke at forny sin tilladelse, så den 1. marts sender styrelsen en meddelelse af typen Tilladelse til Mit Virk med samme ID som den oprindelige meddelelse. I meddelelsen har tilladelsen nu status UDLOEBET, og tilladelsen vises ikke længere for virksomheden på Mit Virk.
+
+**Data - (status er GYLDIG)**
+```json
+{
+  "id": "99999999-Tilladelse-1648114797063",
+  "myndighed": {
+    "cvr": "99999999",
+    "navn": "Styrelsen for Grøn Omstilling"
+  },
+  "primaerPart": {
+    "partType": "CVR",
+    "identifikator": "10150817"
+  },
+  "titel": "Kørsel med alternative grønne brændstoffer",
+  "tilladelsesType": "BUS",
+  "status": "GYLDIG",
+  "tilladelsesNummer": "BUS-14985",
+  "detaljeretBeskrivelse": "Ved skift af køretøj kan tilladelsen overføres ved at skifte registreringsnr. \\n [Skift registreringsnr.](/sgo.dk/registreringsnummer/skift) \\n Tilladelsen kan fornyes.",
+  "godkendelsesDato": "2022-03-01T00:00:00.000Z",
+  "paamindelsesDato": "2024-01-01T00:00:00.000Z",
+  "personer": [
+    {
+      "navn": "Christian Vestergaard",
+      "rolle": "Transportansvarlige"
+    },
+    {
+      "navn": "Mads Andreasen",
+      "rolle": "Transportansvarlige"
+    }
+  ],
+  "personRedigerLink": {
+    "url": "sgo.dk/transportansvarlige",
+    "titel": "Rediger transportansvarlige",
+    "ariaLabel": "Rediger transportansvarlige for tilladelsen BUS-14985"
+  },
+  "eksternPart": "Teknologisk institut",
+  "registreringsNummer": "SZ-25-428"
+}
+```
 **Visuelt - (status er GYLDIG)**
 
 **Data - (status er KAN_FORNYES)**
-
+```json
+{
+  "id": "99999999-Tilladelse-1648114797063",
+  "myndighed": {
+    "cvr": "99999999",
+    "navn": "Styrelsen for Grøn Omstilling"
+  },
+  "primaerPart": {
+    "partType": "CVR",
+    "identifikator": "10150817"
+  },
+  "titel": "Kørsel med alternative grønne brændstoffer",
+  "tilladelsesType": "BUS",
+  "status": "KAN_FORNYES",
+  "tilladelsesNummer": "BUS-14985",
+  "detaljeretBeskrivelse": "Ved skift af køretøj kan tilladelsen overføres ved at skifte registreringsnr. \\n [Skift registreringsnr.](/sgo.dk/registreringsnummer/skift) \\n Tilladelsen kan fornyes.",
+  "godkendelsesDato": "2022-03-01T00:00:00.000Z",
+  "paamindelsesDato": "2024-01-01T00:00:00.000Z",
+  "personer": [
+    {
+      "navn": "Christian Vestergaard",
+      "rolle": "Transportansvarlige"
+    },
+    {
+      "navn": "Mads Andreasen",
+      "rolle": "Transportansvarlige"
+    }
+  ],
+  "personRedigerLink": {
+    "url": "sgo.dk/transportansvarlige",
+    "titel": "Rediger transportansvarlige",
+    "ariaLabel": "Rediger transportansvarlige for tilladelsen BUS-14985"
+  },
+  "eksternPart": "Teknologisk institut",
+  "registreringsNummer": "SZ-25-428",
+  "handlingsLink": {
+    "url": " sgo.dk/fornytilladelse",
+    "titel": "Forny",
+    "ariaLabel": "Forny tilladelse BUS-14985"
+  }
+}
+```
 **Visuelt - (status er KAN_FORNYES)**
