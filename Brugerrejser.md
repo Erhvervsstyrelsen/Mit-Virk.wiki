@@ -171,7 +171,7 @@ Den 1. marts lukker styrelsen sagen, og der sendes en ny meddelelse af typen Sag
     "tilstand": "AFVENTER_PRIMAERPART",
     "status": "Mangler dokumentation"
   },
-  "firstDato": ""
+  "fristDato": "2022-04-17T00:00:00.000Z"
 }
 ```
 
