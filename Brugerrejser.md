@@ -147,6 +147,7 @@ Den 1. marts lukker styrelsen sagen, og der sendes en ny meddelelse af typen Sag
 ```
 
 **Visuelt - (sagstilstand er OPRETTET)**
+![Brugerrejse 2 - Sag](https://github.com/Erhvervsstyrelsen/Mit-Virk/blob/main/brugerrejse_2_part_1.png)
 
 **Data - (sagstilstand er AFVENTER_MYNDIGHED)**
 ```json
@@ -161,6 +162,7 @@ Den 1. marts lukker styrelsen sagen, og der sendes en ny meddelelse af typen Sag
 ```
 
 **Visuelt - (sagstilstand er AFVENTER_MYNDIGHED)**
+![Brugerrejse 2 - Sag](https://github.com/Erhvervsstyrelsen/Mit-Virk/blob/main/brugerrejse_2_part_1_1.png)
 
 **Data - (sagstilstand er AFVENTER_PRIMAERPART)**
 ```json
@@ -176,6 +178,7 @@ Den 1. marts lukker styrelsen sagen, og der sendes en ny meddelelse af typen Sag
 ```
 
 **Visuelt - (sagstilstand er AFVENTER_PRIMAERPART)**
+![Brugerrejse 2 - Sag](https://github.com/Erhvervsstyrelsen/Mit-Virk/blob/main/brugerrejse_2_part_1_2.png)
 
 **Data - (sagstilstand er AFGJORT)**
 ```json
@@ -190,6 +193,7 @@ Den 1. marts lukker styrelsen sagen, og der sendes en ny meddelelse af typen Sag
 ```
 
 **Visuelt - (sagstilstand er AFGJORT)**
+![Brugerrejse 2 - Sag](https://github.com/Erhvervsstyrelsen/Mit-Virk/blob/main/brugerrejse_2_part_1_3.png)
 
 **Data - (sagstilstand er AFSLUTTET)**
 ```json
@@ -203,6 +207,7 @@ Den 1. marts lukker styrelsen sagen, og der sendes en ny meddelelse af typen Sag
 ```
 
 **Visuelt - (sagstilstand er AFSLUTTET)**
+Sagen vises ikke, hvis sagstilstanden er sat til AFSLUTTET.
 
 ### Part 2 - Tilladelse
 
