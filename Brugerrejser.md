@@ -183,7 +183,7 @@ Den 1. marts lukker styrelsen sagen, og der sendes en ny meddelelse af typen Sag
   "id": "99999999-Sag-1648112577152",
   ...,
   "sagsTilstand": {
-    "tilstand": "AFGJORT",
+    "tilstand": "AFGJORT_GODKENDT",
     "status": "Godkendt"
   }
 }
