@@ -125,22 +125,82 @@ Den 17. februar modtager styrelsen den manglende dokumentation, og ansøgningen 
 Den 1. marts lukker styrelsen sagen, og der sendes en ny meddelelse af typen Sag til Mit Virk med samme ID som den oprindelige meddelelse. I den nye meddelelse har sagen tilstanden AFSLUTTET, Og sagen vises nu ikke længere for virksomheden på Mit Virk. 
 
 **Data - (sagstilstand er OPRETTET)**
+```json
+{
+  "id": "99999999-Sag-1648112577152",
+  "primaerPart": {
+    "partType": "CVR",
+    "identifikator": "10150817"
+  },
+  "myndighed": {
+    "cvr": "99999999",
+    "navn": "Styrelsen for Grøn Omstilling"
+  },
+  "titel": "Ansøgning om tilladelse",
+  "beskrivelse": "Ansøgning om tilladelse til kørsel med alternative grønne brændstoffer",
+  "sagsTilstand": {
+    "tilstand": "OPRETTET",
+    "status": "Modtaget"
+  },
+  "sagsNummer": "XYZ-123-456-789"
+}
+```
 
 **Visuelt - (sagstilstand er OPRETTET)**
 
 **Data - (sagstilstand er AFVENTER_MYNDIGHED)**
+```json
+{
+  "id": "99999999-Sag-1648112577152",
+  ...,
+  "sagsTilstand": {
+    "tilstand": "AFVENTER_MYNDIGHED",
+    "status": "Under behandling"
+  }
+}
+```
 
 **Visuelt - (sagstilstand er AFVENTER_MYNDIGHED)**
 
 **Data - (sagstilstand er AFVENTER_PRIMAERPART)**
+```json
+{
+  "id": "99999999-Sag-1648112577152",
+  ...,
+  "sagsTilstand": {
+    "tilstand": "AFVENTER_PRIMAERPART",
+    "status": "Mangler dokumentation"
+  },
+  "firstDato": ""
+}
+```
 
 **Visuelt - (sagstilstand er AFVENTER_PRIMAERPART)**
 
 **Data - (sagstilstand er AFGJORT)**
+```json
+{
+  "id": "99999999-Sag-1648112577152",
+  ...,
+  "sagsTilstand": {
+    "tilstand": "AFGJORT",
+    "status": "Godkendt"
+  }
+}
+```
 
 **Visuelt - (sagstilstand er AFGJORT)**
 
 **Data - (sagstilstand er AFSLUTTET)**
+```json
+{
+  "id": "99999999-Sag-1648112577152",
+  ...,
+  "sagsTilstand": {
+    "tilstand": "AFSLUTTET"
+  }
+}
+```
 
 **Visuelt - (sagstilstand er AFSLUTTET)**
 
