@@ -159,7 +159,6 @@ genparter |  | [Text] | 50 pr. tekst |
 genpartRedigerLink |  | [Link](#link) |  | 
 
 ## Gyldighed
-_OBS: Kun for PULL._
 
 Enum | Brugervendt tekst
 --- | ---
@@ -169,7 +168,6 @@ UDLOEBET | Udløbet
 
 ## Person
 _En informationstype som til at beskrive personer ved visning af Autorisationer og Tilladelser._
-_OBS: Kun for PULL._
 
 Felt | Obligatorisk | Type | Længde | Beskrivelse
 --- | --- | --- | --- | --- 
