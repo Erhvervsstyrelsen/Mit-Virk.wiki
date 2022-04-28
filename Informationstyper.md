@@ -25,6 +25,7 @@ Mit Virk består af nogle forskellige former for typer og undertyper, deres stru
 - [Link](#link)
 - [Myndighed](#myndighed)
 - [SagsTilstand](#sagstilstand)
+- [TilladelsesTilstand](#tilladelsestilstand)
 - [Tilstand](#tilstand)
 - [Sag](#sag)
 - [Frist](#frist)
@@ -152,7 +153,7 @@ beskrivelse |  | Text | 140 |
 detaljeretBeskrivelse |  | Markdown | 1000 | Kun linjeskift og links er tilladt i Markdown
 tilladelsesNummer |  | Text | 50 | f.eks. 'TAST-nummer'
 tilladelsesType |  | Text | 50 | 
-tilladelsesTilstand |  | [TilladelsesTilstand](#tilladelsestilstand) |  | 
+tilladelsesTilstand | x | [TilladelsesTilstand](#tilladelsestilstand) |  | 
 godkendelsesDato |  | Timestamp |  | 
 udloebsDato |  | Timestamp |  | 
 paamindelsesDato |  | Timestamp |  | 
