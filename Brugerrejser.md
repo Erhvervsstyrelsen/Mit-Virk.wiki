@@ -235,7 +235,10 @@ Virksomheden vælger ikke at forny sin tilladelse, så den 1. marts sender styre
   },
   "titel": "Kørsel med alternative grønne brændstoffer",
   "tilladelsesType": "BUS",
-  "status": "GYLDIG",
+  "tilladelsesTilstand": {
+    "tilstand": "GYLDIG",
+    "status": "Gyldig"
+  },
   "tilladelsesNummer": "BUS-14985",
   "detaljeretBeskrivelse": "Ved skift af køretøj kan tilladelsen overføres ved at skifte registreringsnr. \\n [Skift registreringsnr.](/sgo.dk/registreringsnummer/skift) \\n Tilladelsen kan fornyes.",
   "godkendelsesDato": "2022-03-01T00:00:00.000Z",
@@ -276,7 +279,10 @@ Virksomheden vælger ikke at forny sin tilladelse, så den 1. marts sender styre
   },
   "titel": "Kørsel med alternative grønne brændstoffer",
   "tilladelsesType": "BUS",
-  "status": "KAN_FORNYES",
+  "tilladelsesTilstand": {
+    "tilstand": "KAN_FORNYES",
+    "status": "Kan fornyes"
+  },
   "tilladelsesNummer": "BUS-14985",
   "detaljeretBeskrivelse": "Ved skift af køretøj kan tilladelsen overføres ved at skifte registreringsnr. \\n [Skift registreringsnr.](/sgo.dk/registreringsnummer/skift) \\n Tilladelsen kan fornyes.",
   "godkendelsesDato": "2022-03-01T00:00:00.000Z",
