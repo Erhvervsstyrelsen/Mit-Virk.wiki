@@ -93,6 +93,12 @@ Felt | Obligatorisk | Type | Længde | Beskrivelse
 tilstand | x | [Tilstand](#tilstand) |  | Intern tilstand som kan bruges af VO til at afgøre en sags tilstand maskinelt
 status |  | Text | 30 | Brugervendt tekst (Hvis ikke angivet, så bruge default værdi - se 'Tilstand')
 
+## TilladelsesTilstand
+Felt | Obligatorisk | Type | Længde | Beskrivelse
+--- | --- | --- | --- | --- 
+tilstand | x | [Gyldighed](#gyldighed) |  | Intern tilstand som kan bruges af VO til at afgøre en sags tilstand maskinelt
+status |  | Text | 30 | Brugervendt tekst (Hvis ikke angivet, så bruge default værdi - se 'Tilstand')
+
 ## Tilstand
 Enum | SagsTilstand
 --- | ---
@@ -146,7 +152,7 @@ beskrivelse |  | Text | 140 |
 detaljeretBeskrivelse |  | Markdown | 1000 | Kun linjeskift og links er tilladt i Markdown
 tilladelsesNummer |  | Text | 50 | f.eks. 'TAST-nummer'
 tilladelsesType |  | Text | 50 | 
-status |  | [Gyldighed](#gyldighed) |  | 
+tilladelsesTilstand |  | [TilladelsesTilstand](#tilladelsestilstand) |  | 
 godkendelsesDato |  | Timestamp |  | 
 udloebsDato |  | Timestamp |  | 
 paamindelsesDato |  | Timestamp |  | 
