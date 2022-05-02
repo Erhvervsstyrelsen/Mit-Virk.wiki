@@ -44,7 +44,7 @@ id |  | Text | 100 | Myndighedens eget id for informationen. Bruges af myndighed
 system |  | [System](#system) |  | Intern information sat af VO. Må ikke findes i den indkomne information.
 gyldighedsperiode |  | [Gyldighedsperiode](#gyldighedsperiode) |  | Dato og tidspunkt for hvornår informationen er gyldig fra og til.
 myndighed |  | [Myndighed](#myndighed) | | Afsender myndighed
-primaerPart |  | [PrimaerPart](#primaerpart) | | Den part som denne information er tiltænkt.
+primaerPart |  | [Part](#Part) | | Den part som denne information er tiltænkt.
 informationsGruppe |  | Text | 50 | En måde at grupper informationstyper sammen i en gruppe. F.eks. 'ERST_START_VIRKSOMHED'. Benyttes af Virk Guidemotor til at afslutte et trin i et guidet forløb.
 
 ## System
