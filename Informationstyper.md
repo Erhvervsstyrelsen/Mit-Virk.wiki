@@ -97,8 +97,8 @@ status |  | Text | 30 | Brugervendt tekst (Hvis ikke angivet, så bruge default 
 ## TilladelsesTilstand
 Felt | Obligatorisk | Type | Længde | Beskrivelse
 --- | --- | --- | --- | --- 
-tilstand | x | [Gyldighed](#gyldighed) |  | Intern tilstand som kan bruges af VO til at afgøre en sags tilstand maskinelt
-status |  | Text | 30 | Brugervendt tekst (Hvis ikke angivet, så bruge default værdi - se 'Tilstand')
+tilstand | x | [Gyldighed](#gyldighed) |  | Intern tilstand som kan bruges af VO til at afgøre en tilladelses tilstand maskinelt
+status |  | Text | 30 | Brugervendt tekst (Hvis ikke angivet, så bruge default værdi - se 'tilstand')
 
 ## Tilstand
 Enum | SagsTilstand
