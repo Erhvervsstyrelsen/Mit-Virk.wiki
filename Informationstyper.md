@@ -51,7 +51,7 @@ bemyndigelser | | [[Privilegier]](#privilegier) | |
 ## Privilegier
 Felt | Obligatorisk | Type | Længde | Beskrivelse
 --- | --- | --- | --- | --- 
-| x |[Text] |  | 
+ | x |[Text] |  | 
 
 
 ## System
