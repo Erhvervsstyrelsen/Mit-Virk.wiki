@@ -51,7 +51,7 @@ bemyndigelser | | [[Privilegier]](#privilegier) | |
 ## Privilegier
 Felt | Obligatorisk | Type | Længde | Beskrivelse
 --- | --- | --- | --- | --- 
-privileriger | x |[Text] |  | Et array af privilegier (strings)
+privilegier | x |[Text] |  | Et array af privilegier (strings)
 
 
 ## System
