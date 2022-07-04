@@ -52,6 +52,7 @@ bemyndigelser | | [[Privilegier]](#privilegier) | |
 Eksempel på bemyndigelser:
 ```
 { 
+ ...,
  bemyndigelser: [ 
   { 
    privilegier: [ 
