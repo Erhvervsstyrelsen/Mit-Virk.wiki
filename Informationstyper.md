@@ -47,6 +47,7 @@ myndighed |  | [Myndighed](#myndighed) | | Afsender myndighed
 primaerPart |  | [Part](#Part) | | Den part som denne information er tiltænkt.
 informationsGruppe |  | Text | 50 | En måde at grupper informationstyper sammen i en gruppe. F.eks. 'ERST_START_VIRKSOMHED'. Benyttes af Virk Guidemotor til at afslutte et trin i et guidet forløb.
 
+
 ## System
 Felt | Obligatorisk | Type | Længde | Beskrivelse
 --- | --- | --- | --- | --- 
@@ -158,7 +159,7 @@ godkendelsesDato |  | Timestamp |  |
 udloebsDato |  | Timestamp |  | 
 paamindelsesDato |  | Timestamp |  | 
 handlingsLink |  | [Link](#link) |  | 
-personer |  | [Person](#person) |  | 
+personer |  | [[Person]](#person) |  | 
 personRedigerLink |  | [Link](#link) |  | 
 eksternPart |  | Text | 70 | 
 registreringsNummer |  | Text | 20 | Fx en nummerplade
