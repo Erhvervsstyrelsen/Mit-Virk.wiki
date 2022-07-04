@@ -46,7 +46,22 @@ gyldighedsperiode |  | [Gyldighedsperiode](#gyldighedsperiode) |  | Dato og tids
 myndighed |  | [Myndighed](#myndighed) | | Afsender myndighed
 primaerPart |  | [Part](#Part) | | Den part som denne information er tiltænkt.
 informationsGruppe |  | Text | 50 | En måde at grupper informationstyper sammen i en gruppe. F.eks. 'ERST_START_VIRKSOMHED'. Benyttes af Virk Guidemotor til at afslutte et trin i et guidet forløb.
-bemyndigelser | | [[Privilegier]](#privilegier) | | Eksempel: ```json { bemyndigelser: [ { privilegier: [ "PRIVILEGIE_A" ] } ] }```
+bemyndigelser | | [[Privilegier]](#privilegier) | | 
+
+### Note:
+Eksempel på bemyndigelser:
+```
+{ 
+ bemyndigelser: [ 
+  { 
+   privilegier: [ 
+    "PRIVILEGIE_A" 
+   ] 
+  } 
+ ] 
+}
+```
+
 ## Privilegier
 Felt | Obligatorisk | Type | Længde | Beskrivelse
 --- | --- | --- | --- | --- 
