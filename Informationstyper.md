@@ -129,7 +129,8 @@ OPRETTET | Oprettet
 AFVENTER_MYNDIGHED | Under behandling
 AFVENTER_PRIMAERPART | Afventer Virksomhed
 AFVENTER_TREDJEPART | Afventer trejdepart
-AFGJORT | Afgjort
+AFGJORT_GODKENDT | Afgjort
+AFGJORT_IKE_GODKENDT | Afvist
 AFSLUTTET | Afsluttet
 
 ## Sag
