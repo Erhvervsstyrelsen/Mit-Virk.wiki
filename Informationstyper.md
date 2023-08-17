@@ -108,7 +108,7 @@ ariaLabel |  | Text | 140 | Hvis ikke angivet så benyttes titel
 Felt | Obligatorisk | Type | Længde | Beskrivelse
 --- | --- | --- | --- | --- 
 cvr | x | Text | 8 | Myndighedens CVR-nummer
-navn |  | Text | 200 | Hvis navn ikke er udfyldt, tages myndighedsnavnet fra ERTS-Dist
+navn |  | Text | 200 | Hvis navn ikke er udfyldt, udfyldes myndighedsnavnet automatisk ud fra CVR-registret.
 
 ## SagsTilstand
 Felt | Obligatorisk | Type | Længde | Beskrivelse
