@@ -22,7 +22,7 @@ Til sidst laves der et tjek på payloaden, om den indeholder lovlig data. Det ka
 Hvis alt går godt, og vi gemmer data'ene successfuldt, svarer servicen tilbage med en 201.
 
 # Swagger
-En fuld oversigt over endpoints og datamodeller findes her: [Swagger](https://api.virk.dk/vo/v1/openapi)
+En fuld oversigt over endpoints og datamodeller findes her: [Swagger](https://api.virk.dk/vo/openapi)
 
 # Miljøer
 ## Produktion
