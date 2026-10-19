@@ -1,205 +1,267 @@
-## Regler
-Hvis myndigheden vil overskrive data på en allerede eksisterende information, skal de sende en ny med samme 'id'.
-Hvis myndighed har brug for at ikke længere få viste en information, så kan de løse det ved at indsender en ny besked med samme 'id' og sætter Gyldighedsperiode.tilDato til 'nu'.
-Hvis Gyldighedsperiode ikke er sat på en information, så er den uendelig.
+# Introduktion til datatyper på Virk
+> **Denne dokumentation er ikke tiltænkt udviklere!** Den tekniske dokumentation kan findes på: [https://api.virk.dk/vo/openapi/](https://api.virk.dk/vo/openapi/).
 
-## Definitioner
-Her angives hvad de forskellige typer repræsenteres.
+På Virk kan myndigheder udstille vigtige oplysninger, der er relevante for den enkelte virksomheds drift. Når myndighederne udstiller data på Virk, kan virksomhederne hurtigt få et overblik over, hvad de skal gøre for at leve op til krav fra myndighederne og de kan let handle på det.
 
-Type | Udseende
---- | ---
-Text | Dette er en tekst streng
-Timestamp | 2022-04-03T18:42:08.497+05:30
-Boolean | true eller false
-URL | Absolut: https://www.google.dk eller relativ: /her/
-Markdown | Tekst med enten "\n" og links
+Når virksomhederne logger sig på Virk, finder de data, som indtil videre er fordelt på tre overordnede informationstyper:
 
-# Typer
-Mit Virk består af nogle forskellige former for typer og undertyper, deres struktur er beskrevet nedenfor.
+- Frister
+- Sager
+- Tilladelser (består af flere forskellige typer tilladelser)
 
-- [Information](#information)
-- [System](#system)
-- [Gyldighedsperiode](#gyldighedsperiode)
-- [Part](#part)
-- [PartType](#parttype)
-- [Link](#link)
-- [Myndighed](#myndighed)
-- [SagsTilstand](#sagstilstand)
-- [TilladelsesTilstand](#tilladelsestilstand)
-- [Tilstand](#tilstand)
-- [Sag](#sag)
-- [Frist](#frist)
-- [Besked](#besked)
-- [ErDuOppe](#erduoppe)
-- [Tilladelse](#tilladelse)
-- [Gyldighed (kun PULL)](#gyldighed)
-- [Person (kun PULL)](#person)
+Virks model for dataudstillingen sikrer, at informationerne kan præsenteres ensartet og transparent, og at virksomhederne får let adgang til handling via links til myndighedernes selvbetjeningsløsninger.
+## Informationstypen "Frister"
+"Frister" handler om deadlines. Med denne information fortæller myndigheden, at der er en kommende deadline, som virksomheden skal overholde. Fristen kan for eksempel handle om, at virksomheden skal indberette nogle oplysninger inden en bestemt dato.<br>Informationen om frister omfatter typisk en beskrivelse af opgaven, selve tidsfristen og et link til, hvor man kan efterkomme kravet eller læse mere.
+## Informationstypen "Sager"
+"Sager" dækker over sager, som virksomheden har i gang hos myndigheden, for eksempel afgørelser på en ansøgning fra virksomheden. Virksomhederne kan følge status på deres sager og se, om de selv eller myndigheden har bolden. Virksomheden har eventuelt adgang til at handle på sagen via links til myndighedens selvbetjeningsløsninger, for eksempel ved at uploade dokumenter.
+## Informationstyper vedrørende "Tilladelser"
 
-## Information
-_Information er fælles for alle og er automatisk en del af alle informationstyper ([Besked](#besked), [Sag](#sag), [Frist](#frist) og [Tilladelse](#tilladelse))_
+Der findes en række forskellige typer under fællesbetegnelsen "Tilladelser". Det omfatter autorisationer, certifikater, licenser med mere, som en virksomhed skal have for at kunne udføre bestemte opgaver eller være lovligt på markedet. Virk viser indtil videre tilladelser inden for fem kategorier:
 
-Felt | Obligatorisk | Type | Længde | Beskrivelse
---- | --- | --- | --- | --- 
-id |  | Text | 100 | Myndighedens eget id for informationen. Bruges af myndigheden hvis de vil overskrive data på en allerede eksisterende information. Id skal kun være unikt pr informationstype. Hvis myndigheden ikke angivet et id, så system genereres der et UUID som sættes på informationen.
-system |  | [System](#system) |  | Intern information sat af VO. Må ikke findes i den indkomne information.
-gyldighedsperiode |  | [Gyldighedsperiode](#gyldighedsperiode) |  | Dato og tidspunkt for hvornår informationen er gyldig fra og til.
-myndighed |  | [Myndighed](#myndighed) | | Afsender myndighed
-primaerPart |  | [Part](#Part) | | Den part som denne information er tiltænkt.
-informationsGruppe |  | Text | 50 | En måde at grupper informationstyper sammen i en gruppe. F.eks. 'ERST_START_VIRKSOMHED'. Benyttes af Virk Guidemotor til at afslutte et trin i et guidet forløb.
-bemyndigelser | | [[Privilegier]](#privilegier) | | 
+- **Teknisk autorisation:** Autorisationer med mere, som kræves for at udføre bestemte tekniske eller sundhedsfarlige opgaver, for eksempel installationsarbejde eller håndtering af asbest.
+- **Tilladelser for bus:** Tilladelser til at drive erhvervsmæssig transport med bus.
+- **Tilladelser for varebil:** Tilladelser til at drive erhvervsmæssig transport med varevogn.
+- **Tilladelser for erhvervsmæssig persontransport (EPT):** Tilladelser til at drive erhvervsmæssig persontransport (taxi).
+- **Tilladelser for godstransport:** Tilladelser til at drive erhvervsmæssig transport med lastbil.
 
-### Note:
-Eksempel på bemyndigelser:
-```
-{ 
- ...,
- bemyndigelser: [ 
-  { 
-   privilegier: [ 
-    "PRIVILEGIE_A" 
-   ] 
-  } 
- ] 
-}
-```
+Inden for alle fem kategorier får virksomheden relevant information om for eksempel tilladelsens gyldighedsdatoer, påmindelser om fornyelse, links til fornyelse og – hvor det er relevant – oplysninger om ansvarlige personer eller kopier af godkendte dokumenter.
 
-## Privilegier
-Felt | Obligatorisk | Type | Længde | Beskrivelse
---- | --- | --- | --- | --- 
-privilegier | x |[Text] |  | Et array af privilegier (strings)
+Der kan tilføjes flere kategorier til Virks model for dataudstillingen, i takt med at myndighederne ønsker at udstille flere tilladelser og beviser.
+## Felter og undertyper
 
+De tre overordnede informationstyper er bygget op af en række undertyper og simple felter, som tilsammen udgør hver enkelt informationstype.<br>Nogle felter og undertyper er unikke for en given informationstype, mens andre går igen på tværs af flere informationstyper.<br>Både informationstyperne og undertyperne er beskrevet skematisk nedenfor.
 
-## System
-Felt | Obligatorisk | Type | Længde | Beskrivelse
---- | --- | --- | --- | --- 
-uuid | x | Text |  | Unik id for informationen, som er en kombination af {myndighedCvr}.{informationsType}.{id}. Dette uuid benyttes når man vil finde/hente informationen og ved 'skjul' af informationen.
-transaktionsId | x | Text |  | Er unikt for hver indsendt opdatering af information. {myndighedCvr}.{informationsType}.{id}.{modtagetDato}
-modtagetDato | x | Timestamp |  | Dato og tidspunkt for modtagelse af information i VO
-certifikatSerienummer | x | Text | | Serienummer på det certifikat der blev benyttet til at sende beskeden
-paaVegneAf |  | Text | | Angiver hvis information er på vegne af en anden myndighed
-skjult |  | Boolean |  | Sættes af systemet hvis information er markeret som skjult.
+For alle informationstyperne gælder det, at nogle felter er påkrævede, mens andre er valgfri.<br>Tabellerne nedenfor angiver, hvilke undertyper og/eller simple typer de enkelte informationstyper består af. 
 
-## Gyldighedsperiode
-Felt | Obligatorisk | Type | Længde | Beskrivelse
---- | --- | --- | --- | --- 
-fraDato |  | Timestamp |  | Fra hvornår informationen er gyldig (Hvis ikke sat - så vis fra 'nu'). ('fraDato' skal være før 'tilDato')
-tilDato |  | Timestamp |  | Fra hvornår informationen er IKKE længer er gyldig (Hvis ikke sat - så vis den uendeligt) ('tilDato' skal være efter 'fraDato')
+### Informationstyperne
+<details>
+<summary><span style="font-size: 1.3em;">Frister</span></summary>
 
-## Part
-Felt | Obligatorisk | Type | Længde | Beskrivelse
---- | --- | --- | --- | --- 
-partType | x | [PartType](#parttype) |  | OBS! Til at starte med er det kun CVR-nummer. Senere kan det evt. også være CPR, CVRRID, P_ENHED
-identifikator | x | Text |  | 	Kan f.eks. værer CVR-nummer
+| Felt | Påkrævet | Type | Beskrivelse | Eksempel |
+|---|:---:|---|---|---|
+| `Id` | ✓ | Tekst | Myndighedens eget id for informationen.<br>(Myndigheden skal sikre, at dette id er unikt inden for myndigheden og inden for informationstypen.<br>Hvis id'et ikke er unikt inden for myndigheden og inden for informationstypen, vil der være risiko for utilsigtede overskrivninger.)<br>(Maksimalt 100 tegn.) | INFO-550e8400-e29b-41d4-a716-4466 |
+| `Systemnavn` | ✓ | Tekst | Myndighedens eget systemnavn.<br>(Myndigheden skal sikre, at dette navn er unikt inden for myndigheden.<br>Hvis systemnavnet ikke er unikt inden for myndigheden, vil der være risiko for utilsigtede overskrivninger.)<br>(Maksimalt 20 tegn.) | Nemrefusion |
+| `Afsender-CVR` | ✓ | CVR-nummer | CVR-nummeret for den myndighed, der er registreret som afsender på informationen | 10150817 |
+| `Afsendernavn` | ✓ | Tekst | Angiver navnet på den myndighed, der vises som afsender af informationen i Mit Virk.<br>(Maksimalt 200 tegn.) | Erhvervsstyrelsen |
+| `Modtager` | ✓ | Modtager | Angiver hvilken virksomhed informationen er tiltænkt. | `cvr`: 30004000 |
+| `Titel` | ✓ | Tekst | Fristens titel<br>(Maksimalt 70 tegn.) | Frist for momsindberetning |
+| `Frist-tidspunkt` | ✓ | Tidspunkt | Dato og klokkeslæt for, hvornår fristen skal vises som overskredet. | 2025-06-06T12:00:00Z |
+| `Visningsperiode` |  | Visningsperiode | Angiver perioden, hvor informationen skal vises i Mit Virk. Hvis perioden ikke er angivet, vises informationen fra det tidspunkt, hvor informationen oprettes og til "for evigt". | `fra`: 2025-01-01T12:00:00Z<br>`til`: 2026-01-01T12:00:00Z |
+| `Beskrivelse` |  | Tekst | Brugervendt tekst, der beskriver fristen. Teksten kan indeholde links og afsnitsskift.<br>(Maksimalt 1000 tegn.) | Dette er en tekst med et &#91;link&#93;(https&#58;//www.eksempel.dk) og et afsnitsskift.<br><br>Her er et nyt afsnit. |
+| `Handlingslink` |  | Link | Link til den primære handling, som kan udføres i forbindelse med fristen. Linket består af en url og en linktekst. | `url`: https&#58;//www.eksempel.dk/indberet-moms/<br>`linktekst`: Indberet moms |
+| `Andre links` |  | Liste af Link | Hvis der er behov for at linke til andet end den primære handling, så kan man tilføje et eller flere andre links. Hvert link består af en url og en linktekst. | - Link 1:<br>&nbsp;&nbsp;&nbsp;`url`: https&#58;//www.eksempel.dk/goer-noget-andet/<br>&nbsp;&nbsp;&nbsp;`linktekst`: Gør noget andet<br>- Link 2:<br>&nbsp;&nbsp;&nbsp;`url`: https&#58;//www.eksempel.dk/goer-noget-tredje/<br>&nbsp;&nbsp;&nbsp;`linktekst`: Gør noget tredje |
+| `Referencenummer` |  | Referencenummer | Myndighedens egen reference til informationen. Denne vises til brugeren i Mit Virk, så brugeren kan referere til den i forbindelse med eventuelle henvendelser direkte til myndigheden.  Referencen består af en ledetekst og et id. | `id`: 12345<br>`ledetekst`: Journalnummer |
 
-## PartType
-Enum | 
---- |
-CPR |
-CVR |
+</details>
 
-## Link
-Felt | Obligatorisk | Type | Længde | Beskrivelse
---- | --- | --- | --- | --- 
-url | x | URL | 2048 | URL kan både være en absolut eller en relativ URL. Hvis den er relativ er den relativ til Virk. Hvis man vil linke til Virk-indhold, skal URL'en være relativ.
-titel | x | Text | 50 |
-ariaLabel |  | Text | 140 | Hvis ikke angivet så benyttes titel
+<details>
+<summary><span style="font-size: 1.3em;">Sager</span></summary>
 
-## Myndighed
-Felt | Obligatorisk | Type | Længde | Beskrivelse
---- | --- | --- | --- | --- 
-cvr | x | Text | 8 | Myndighedens CVR-nummer
-navn |  | Text | 200 | Hvis navn ikke er udfyldt, udfyldes myndighedsnavnet automatisk ud fra CVR-registret.
+| Felt | Påkrævet | Type | Beskrivelse | Eksempel |
+|---|:---:|---|---|---|
+| `Id` | ✓ | Tekst | Myndighedens eget id for informationen.<br>(Myndigheden skal sikre, at dette id er unikt inden for myndigheden og inden for informationstypen.<br>Hvis id'et ikke er unikt inden for myndigheden og inden for informationstypen, vil der være risiko for utilsigtede overskrivninger.)<br>(Maksimalt 100 tegn.) | INFO-550e8400-e29b-41d4-a716-4466 |
+| `Systemnavn` | ✓ | Tekst | Myndighedens eget systemnavn.<br>(Myndigheden skal sikre, at dette navn er unikt inden for myndigheden.<br>Hvis systemnavnet ikke er unikt inden for myndigheden, vil der være risiko for utilsigtede overskrivninger.)<br>(Maksimalt 20 tegn.) | Nemrefusion |
+| `Afsender-CVR` | ✓ | CVR-nummer | CVR-nummeret for den myndighed, der er registreret som afsender på informationen | 10150817 |
+| `Afsendernavn` | ✓ | Tekst | Angiver navnet på den myndighed, der vises som afsender af informationen i Mit Virk.<br>(Maksimalt 200 tegn.) | Erhvervsstyrelsen |
+| `Modtager` | ✓ | Modtager | Angiver hvilken virksomhed informationen er tiltænkt. | `cvr`: 30004000 |
+| `Titel` | ✓ | Tekst | Sagens titel<br>(Maksimalt 70 tegn.) | Slutafregning - Faste omkostninger |
+| `Referencenummer` | ✓ | Referencenummer | Myndighedens egen reference til informationen. Denne vises til brugeren i Mit Virk, så brugeren kan referere til den i forbindelse med eventuelle henvendelser direkte til myndigheden.  Referencen består af en ledetekst og et id. | `id`: X26-AA-11-BB<br>`ledetekst`: Sagsnummer |
+| `Afventer` | ✓ | Tekst | Angiver hvilken part, en sag afventer handling fra. (Kan kun angives som VIRKSOMHED, MYNDIGHED eller TREDJEPART) | VIRKSOMHED |
+| `Visningsperiode` |  | Visningsperiode | Angiver perioden, hvor informationen skal vises i Mit Virk. Hvis perioden ikke er angivet, vises informationen fra det tidspunkt, hvor informationen oprettes og til "for evigt". | `fra`: 2025-01-01T12:00:00Z<br>`til`: 2026-01-01T12:00:00Z |
+| `Beskrivelse` |  | Tekst | Brugervendt tekst, der beskriver sagen. Teksten kan indeholde links og afsnitsskift.<br>(Maksimalt 1000 tegn.) | Dette er en tekst med et &#91;link&#93;(https&#58;//www.eksempel.dk) og et afsnitsskift.<br><br>Her er et nyt afsnit. |
+| `Handlingslink` |  | Link | Link til den primære handling, som kan udføres i forbindelse med sagen. Linket består af en url og en linktekst. | `url`: https&#58;//www.eksempel.dk/upload_dokumentation/<br>`linktekst`: Indsend dokumenter |
+| `Andre links` |  | Liste af Link | Hvis der er behov for at linke til andet end den primære handling, så kan man tilføje et eller flere andre links. Hvert link består af en url og en linktekst. | - Link 1:<br>&nbsp;&nbsp;&nbsp;`url`: https&#58;//www.eksempel.dk/goer-noget-andet/<br>&nbsp;&nbsp;&nbsp;`linktekst`: Gør noget andet<br>- Link 2:<br>&nbsp;&nbsp;&nbsp;`url`: https&#58;//www.eksempel.dk/goer-noget-tredje/<br>&nbsp;&nbsp;&nbsp;`linktekst`: Gør noget tredje |
+| `Frist-tidspunkt` |  | Tidspunkt | Hvis sagen har en frist, angives dato og klokkeslæt for, hvornår fristen skal vises som overskredet. | 2025-06-06T12:00:00Z |
 
-## SagsTilstand
-Felt | Obligatorisk | Type | Længde | Beskrivelse
---- | --- | --- | --- | --- 
-tilstand | x | [Tilstand](#tilstand) |  | Intern tilstand som kan bruges af VO til at afgøre en sags tilstand maskinelt
-status |  | Text | 30 | Brugervendt tekst (Hvis ikke angivet, så bruge default værdi - se 'Tilstand')
+</details>
 
-## TilladelsesTilstand
-Felt | Obligatorisk | Type | Længde | Beskrivelse
---- | --- | --- | --- | --- 
-tilstand | x | [Gyldighed](#gyldighed) |  | Intern tilstand som kan bruges af VO til at afgøre en tilladelses tilstand maskinelt
-status |  | Text | 30 | Brugervendt tekst (Hvis ikke angivet, så bruge default værdi - se 'tilstand')
+<details>
+<summary><span style="font-size: 1.3em;">Tekniske Autorisationer</span></summary>
 
-## Tilstand
-Enum | SagsTilstand
---- | ---
-OPRETTET | Oprettet
-AFVENTER_MYNDIGHED | Under behandling
-AFVENTER_PRIMAERPART | Afventer Virksomhed
-AFVENTER_TREDJEPART | Afventer trejdepart
-AFGJORT_GODKENDT | Afgjort
-AFGJORT_IKKE_GODKENDT | Afvist
-AFSLUTTET | Afsluttet
+| Felt | Påkrævet | Type | Beskrivelse | Eksempel |
+|---|:---:|---|---|---|
+| `Id` | ✓ | Tekst | Myndighedens eget id for informationen.<br>(Myndigheden skal sikre, at dette id er unikt inden for myndigheden og inden for informationstypen.<br>Hvis id'et ikke er unikt inden for myndigheden og inden for informationstypen, vil der være risiko for utilsigtede overskrivninger.)<br>(Maksimalt 100 tegn.) | INFO-550e8400-e29b-41d4-a716-4466 |
+| `Systemnavn` | ✓ | Tekst | Myndighedens eget systemnavn.<br>(Myndigheden skal sikre, at dette navn er unikt inden for myndigheden.<br>Hvis systemnavnet ikke er unikt inden for myndigheden, vil der være risiko for utilsigtede overskrivninger.)<br>(Maksimalt 20 tegn.) | Nemrefusion |
+| `Afsender-CVR` | ✓ | CVR-nummer | CVR-nummeret for den myndighed, der er registreret som afsender på informationen | 10150817 |
+| `Afsendernavn` | ✓ | Tekst | Angiver navnet på den myndighed, der vises som afsender af informationen i Mit Virk.<br>(Maksimalt 200 tegn.) | Erhvervsstyrelsen |
+| `Modtager` | ✓ | Modtager | Angiver hvilken virksomhed informationen er tiltænkt. | `cvr`: 30004000 |
+| `Titel` | ✓ | Tekst | Tilladelsens titel<br>(Maksimalt 70 tegn.) | Fuld autorisation som elinstallatørvirksomhed (EFUL-09654) |
+| `Visningsperiode` |  | Visningsperiode | Angiver perioden, hvor informationen skal vises i Mit Virk. Hvis perioden ikke er angivet, vises informationen fra det tidspunkt, hvor informationen oprettes og til "for evigt". | `fra`: 2025-01-01T12:00:00Z<br>`til`: 2026-01-01T12:00:00Z |
+| `Beskrivelse` |  | Tekst | Brugervendt tekst, der beskriver tilladelsen. Teksten kan indeholde links og afsnitsskift.<br>(Maksimalt 1000 tegn.) | Dette er en tekst med et &#91;link&#93;(https&#58;//www.eksempel.dk) og et afsnitsskift.<br><br>Her er et nyt afsnit. |
+| `Handlingslink` |  | Link | Link til den primære handling, som kan udføres i forbindelse med tilladelsen. Linket består af en url og en linktekst. | `url`: https&#58;//example.com/indberetning/<br>`linktekst`: Gå til indberetning |
+| `Andre links` |  | Liste af Link | Hvis der er behov for at linke til andet end den primære handling, så kan man tilføje et eller flere andre links. Hvert link består af en url og en linktekst. | - Link 1:<br>&nbsp;&nbsp;&nbsp;`url`: https&#58;//www.eksempel.dk/goer-noget-andet/<br>&nbsp;&nbsp;&nbsp;`linktekst`: Gør noget andet<br>- Link 2:<br>&nbsp;&nbsp;&nbsp;`url`: https&#58;//www.eksempel.dk/goer-noget-tredje/<br>&nbsp;&nbsp;&nbsp;`linktekst`: Gør noget tredje |
+| `Referencenummer` |  | Referencenummer | Myndighedens egen reference til informationen. Denne vises til brugeren i Mit Virk, så brugeren kan referere til den i forbindelse med eventuelle henvendelser direkte til myndigheden.  Referencen består af en ledetekst og et id. | `ledetekst`: Autorisationsnummer<br>`id`: AUT#12345 |
+| `Gyldig-fra-tidspunkt` |  | Tidspunkt | Dato og klokkeslæt for, hvornår tilladelsen er gyldig fra. | 2025-06-06T12:00:00Z |
+| `Udløbstidspunkt` |  | Tidspunkt | Dato og klokkeslæt for, hvornår tilladelsen holder op med at være gyldig. | 2025-06-06T12:00:00Z |
+| `Påmindelse-om-fornyelse-tidspunkt` |  | Tidspunkt | Dato og klokkeslæt for, hvornår myndigheden ønsker at påminde virksomheden, om at tilladelsen bør fornyes. På dette tidspunkt skifter tilladelsen status fra 'Gyldig' til 'Kan fornyes'. Hvis feltet ikke er sat, vil tilladelsen aldrig skifte status til 'Kan fornyes'. | 2025-06-06T12:00:00Z |
+| `Kontrolinstans` |  | Tekst | Navnet på den eksterne part, der udfører kontrol på vegne af den afsendende myndighed.<br>(Maksimalt 70 tegn.) | TEKNIQ Kvalitet ApS |
+| `FagligtAnsvarlige` |  | Liste af string | Liste af navne på den eller de personer, som er fagligt ansvarlige for tilladelsen. | - Tekst 1:<br>&nbsp;&nbsp;&nbsp;Hans Hansen<br>- Tekst 2:<br>&nbsp;&nbsp;&nbsp;Hanne Hansdottir |
+| `RedigerFagligtAnsvarlige` |  | Link | Link til at redigere listen af fagligt ansvarlige for tilladelsen. Linket består af en url og en linktekst. | `url`: https&#58;//example.com/indberetning/<br>`linktekst`: Gå til indberetning |
 
-## Sag
-Felt | Obligatorisk | Type | Længde | Beskrivelse
---- | --- | --- | --- | --- 
-titel | x | Text | 70 |
-beskrivelse | x | Text | 140 |
-detaljeretBeskrivelse |  | Markdown | 1000 | Kun linjeskift og links er tilladt i Markdown
-handlingsLink |  | [Link](#link) |  |
-sagsTilstand | x | [Sagstilstand](#sagstilstand) |  |
-sagsNummer | x | Text | 100 | Myndighedens sagsnummer
-referenceSagsNummer |  | Text | 100 | Reference til en anden myndigheds sag
-fristDato |  | Timestamp | |
+</details>
 
-## Frist
-Felt | Obligatorisk | Type | Længde | Beskrivelse
---- | --- | --- | --- | --- 
-titel | x | Text | 70 |
-beskrivelse | x | Text | 140 |
-detaljeretBeskrivelse |  | Markdown | 1000 | Kun linjeskift og links er tilladt i Markdown
-handlingsLink |  | [Link](#link) |  |
-fristDato | x | Timestamp | |
-overskedet | x | Boolean | | Sættes til 'true' af myndigheden hvis Fristen er overskredet. (default: 'false')
+<details>
+<summary><span style="font-size: 1.3em;">Varebilstilladelser</span></summary>
 
-## Besked
-Felt | Obligatorisk | Type | Længde | Beskrivelse
---- | --- | --- | --- | --- 
-titel | x | Text | 45 |
-beskrivelse |  | Text | 250 | linjeskift er tilladt
-handlingsLink |  | [Link](#link) |
+| Felt | Påkrævet | Type | Beskrivelse | Eksempel |
+|---|:---:|---|---|---|
+| `Id` | ✓ | Tekst | Myndighedens eget id for informationen.<br>(Myndigheden skal sikre, at dette id er unikt inden for myndigheden og inden for informationstypen.<br>Hvis id'et ikke er unikt inden for myndigheden og inden for informationstypen, vil der være risiko for utilsigtede overskrivninger.)<br>(Maksimalt 100 tegn.) | INFO-550e8400-e29b-41d4-a716-4466 |
+| `Systemnavn` | ✓ | Tekst | Myndighedens eget systemnavn.<br>(Myndigheden skal sikre, at dette navn er unikt inden for myndigheden.<br>Hvis systemnavnet ikke er unikt inden for myndigheden, vil der være risiko for utilsigtede overskrivninger.)<br>(Maksimalt 20 tegn.) | Nemrefusion |
+| `Afsender-CVR` | ✓ | CVR-nummer | CVR-nummeret for den myndighed, der er registreret som afsender på informationen | 10150817 |
+| `Afsendernavn` | ✓ | Tekst | Angiver navnet på den myndighed, der vises som afsender af informationen i Mit Virk.<br>(Maksimalt 200 tegn.) | Erhvervsstyrelsen |
+| `Modtager` | ✓ | Modtager | Angiver hvilken virksomhed informationen er tiltænkt. | `cvr`: 30004000 |
+| `Titel` | ✓ | Tekst | Tilladelsens titel<br>(Maksimalt 70 tegn.) | VUB-bevis (Varebil under 3.500 kg) - 2023-0001 |
+| `Visningsperiode` |  | Visningsperiode | Angiver perioden, hvor informationen skal vises i Mit Virk. Hvis perioden ikke er angivet, vises informationen fra det tidspunkt, hvor informationen oprettes og til "for evigt". | `fra`: 2025-01-01T12:00:00Z<br>`til`: 2026-01-01T12:00:00Z |
+| `Beskrivelse` |  | Tekst | Brugervendt tekst, der beskriver tilladelsen. Teksten kan indeholde links og afsnitsskift.<br>(Maksimalt 1000 tegn.) | Dette er en tekst med et &#91;link&#93;(https&#58;//www.eksempel.dk) og et afsnitsskift.<br><br>Her er et nyt afsnit. |
+| `Handlingslink` |  | Link | Link til den primære handling, som kan udføres i forbindelse med tilladelsen. Linket består af en url og en linktekst. | `url`: https&#58;//example.com/indberetning/<br>`linktekst`: Gå til indberetning |
+| `Andre links` |  | Liste af Link | Hvis der er behov for at linke til andet end den primære handling, så kan man tilføje et eller flere andre links. Hvert link består af en url og en linktekst. | - Link 1:<br>&nbsp;&nbsp;&nbsp;`url`: https&#58;//www.eksempel.dk/goer-noget-andet/<br>&nbsp;&nbsp;&nbsp;`linktekst`: Gør noget andet<br>- Link 2:<br>&nbsp;&nbsp;&nbsp;`url`: https&#58;//www.eksempel.dk/goer-noget-tredje/<br>&nbsp;&nbsp;&nbsp;`linktekst`: Gør noget tredje |
+| `Referencenummer` |  | Referencenummer | Myndighedens egen reference til informationen. Denne vises til brugeren i Mit Virk, så brugeren kan referere til den i forbindelse med eventuelle henvendelser direkte til myndigheden.  Referencen består af en ledetekst og et id. | `ledetekst`: Tilladelsesnummer<br>`id`: T12345 |
+| `Gyldig-fra-tidspunkt` |  | Tidspunkt | Dato og klokkeslæt for, hvornår tilladelsen er gyldig fra. | 2025-06-06T12:00:00Z |
+| `Udløbstidspunkt` |  | Tidspunkt | Dato og klokkeslæt for, hvornår tilladelsen holder op med at være gyldig. | 2025-06-06T12:00:00Z |
+| `Påmindelse-om-fornyelse-tidspunkt` |  | Tidspunkt | Dato og klokkeslæt for, hvornår myndigheden ønsker at påminde virksomheden, om at tilladelsen bør fornyes. På dette tidspunkt skifter tilladelsen status fra 'Gyldig' til 'Kan fornyes'. Hvis feltet ikke er sat, vil tilladelsen aldrig skifte status til 'Kan fornyes'. | 2025-06-06T12:00:00Z |
+| `Registreringsnummer` |  | Tekst | Registreringsnummeret på det køretøj, som tilladelsen gælder for.<br>(Maksimalt 20 tegn.) | YE54451 |
 
-## ErDuOppe
-Felt | Obligatorisk | Type | Længde | Beskrivelse
---- | --- | --- | --- | --- 
-tidspunkt | x | Timestamp |  | Hvis endpoint er oppe retuneres den tid som servicen har
-serviceNavn |  | Text |  | Projektnavnet på end-pointet
+</details>
 
-## Tilladelse
-Felt | Obligatorisk | Type | Længde | Beskrivelse
---- | --- | --- | --- | --- 
-titel | x | Text | 70 | 	Fx navn på tatoveringssted: "Tattoo Vesterbro" eller navn på autorisation: "Fuld autorisation som elinstallatørvirksomhed (EFUL-09654)"
-beskrivelse |  | Text | 140 | 
-detaljeretBeskrivelse |  | Markdown | 1000 | Kun linjeskift og links er tilladt i Markdown
-tilladelsesNummer |  | Text | 50 | f.eks. 'TAST-nummer'
-tilladelsesType |  | Text | 50 | 
-tilladelsesTilstand | x | [TilladelsesTilstand](#tilladelsestilstand) |  | 
-godkendelsesDato |  | Timestamp |  | 
-udloebsDato |  | Timestamp |  | 
-paamindelsesDato |  | Timestamp |  | 
-handlingsLink |  | [Link](#link) |  | 
-personer |  | [[Person]](#person) |  | 
-personRedigerLink |  | [Link](#link) |  | 
-eksternPart |  | Text | 70 | 
-registreringsNummer |  | Text | 20 | Fx en nummerplade
-genparter |  | [Text] | 50 pr. tekst | 
-genpartRedigerLink |  | [Link](#link) |  | 
+<details>
+<summary><span style="font-size: 1.3em;">EPT-tilladelser</span></summary>
 
-## Gyldighed
+| Felt | Påkrævet | Type | Beskrivelse | Eksempel |
+|---|:---:|---|---|---|
+| `Id` | ✓ | Tekst | Myndighedens eget id for informationen.<br>(Myndigheden skal sikre, at dette id er unikt inden for myndigheden og inden for informationstypen.<br>Hvis id'et ikke er unikt inden for myndigheden og inden for informationstypen, vil der være risiko for utilsigtede overskrivninger.)<br>(Maksimalt 100 tegn.) | INFO-550e8400-e29b-41d4-a716-4466 |
+| `Systemnavn` | ✓ | Tekst | Myndighedens eget systemnavn.<br>(Myndigheden skal sikre, at dette navn er unikt inden for myndigheden.<br>Hvis systemnavnet ikke er unikt inden for myndigheden, vil der være risiko for utilsigtede overskrivninger.)<br>(Maksimalt 20 tegn.) | Nemrefusion |
+| `Afsender-CVR` | ✓ | CVR-nummer | CVR-nummeret for den myndighed, der er registreret som afsender på informationen | 10150817 |
+| `Afsendernavn` | ✓ | Tekst | Angiver navnet på den myndighed, der vises som afsender af informationen i Mit Virk.<br>(Maksimalt 200 tegn.) | Erhvervsstyrelsen |
+| `Modtager` | ✓ | Modtager | Angiver hvilken virksomhed informationen er tiltænkt. | `cvr`: 30004000 |
+| `Titel` | ✓ | Tekst | Tilladelsens titel<br>(Maksimalt 70 tegn.) | Tilladelse til erhvervsmæssig persontransport - TTEPT-987 |
+| `Visningsperiode` |  | Visningsperiode | Angiver perioden, hvor informationen skal vises i Mit Virk. Hvis perioden ikke er angivet, vises informationen fra det tidspunkt, hvor informationen oprettes og til "for evigt". | `fra`: 2025-01-01T12:00:00Z<br>`til`: 2026-01-01T12:00:00Z |
+| `Beskrivelse` |  | Tekst | Brugervendt tekst, der beskriver tilladelsen. Teksten kan indeholde links og afsnitsskift.<br>(Maksimalt 1000 tegn.) | Dette er en tekst med et &#91;link&#93;(https&#58;//www.eksempel.dk) og et afsnitsskift.<br><br>Her er et nyt afsnit. |
+| `Handlingslink` |  | Link | Link til den primære handling, som kan udføres i forbindelse med tilladelsen. Linket består af en url og en linktekst. | `url`: https&#58;//example.com/indberetning/<br>`linktekst`: Gå til indberetning |
+| `Andre links` |  | Liste af Link | Hvis der er behov for at linke til andet end den primære handling, så kan man tilføje et eller flere andre links. Hvert link består af en url og en linktekst. | - Link 1:<br>&nbsp;&nbsp;&nbsp;`url`: https&#58;//www.eksempel.dk/goer-noget-andet/<br>&nbsp;&nbsp;&nbsp;`linktekst`: Gør noget andet<br>- Link 2:<br>&nbsp;&nbsp;&nbsp;`url`: https&#58;//www.eksempel.dk/goer-noget-tredje/<br>&nbsp;&nbsp;&nbsp;`linktekst`: Gør noget tredje |
+| `Referencenummer` |  | Referencenummer | Myndighedens egen reference til informationen. Denne vises til brugeren i Mit Virk, så brugeren kan referere til den i forbindelse med eventuelle henvendelser direkte til myndigheden.  Referencen består af en ledetekst og et id. | `ledetekst`: Tilladelsesnummer<br>`id`: T12345 |
+| `Gyldig-fra-tidspunkt` |  | Tidspunkt | Dato og klokkeslæt for, hvornår tilladelsen er gyldig fra. | 2025-06-06T12:00:00Z |
+| `Udløbstidspunkt` |  | Tidspunkt | Dato og klokkeslæt for, hvornår tilladelsen holder op med at være gyldig. | 2025-06-06T12:00:00Z |
+| `Påmindelse-om-fornyelse-tidspunkt` |  | Tidspunkt | Dato og klokkeslæt for, hvornår myndigheden ønsker at påminde virksomheden, om at tilladelsen bør fornyes. På dette tidspunkt skifter tilladelsen status fra 'Gyldig' til 'Kan fornyes'. Hvis feltet ikke er sat, vil tilladelsen aldrig skifte status til 'Kan fornyes'. | 2025-06-06T12:00:00Z |
+| `Registreringsnummer` |  | Tekst | Registreringsnummeret på det køretøj, som tilladelsen gælder for.<br>(Maksimalt 20 tegn.) | YE54451 |
 
-Enum | Brugervendt tekst
---- | ---
-KAN_FORNYES | Kan fornyes
-GYLDIG | Gyldig
-UDLOEBET | Udløbet
+</details>
 
-## Person
-_En informationstype som til at beskrive personer ved visning af Autorisationer og Tilladelser._
+<details>
+<summary><span style="font-size: 1.3em;">Bustilladelser</span></summary>
 
-Felt | Obligatorisk | Type | Længde | Beskrivelse
---- | --- | --- | --- | --- 
-navn | x | Text |  | Navn på personen
-rolle | x | Text |  | Personens rolle
+| Felt | Påkrævet | Type | Beskrivelse | Eksempel |
+|---|:---:|---|---|---|
+| `Id` | ✓ | Tekst | Myndighedens eget id for informationen.<br>(Myndigheden skal sikre, at dette id er unikt inden for myndigheden og inden for informationstypen.<br>Hvis id'et ikke er unikt inden for myndigheden og inden for informationstypen, vil der være risiko for utilsigtede overskrivninger.)<br>(Maksimalt 100 tegn.) | INFO-550e8400-e29b-41d4-a716-4466 |
+| `Systemnavn` | ✓ | Tekst | Myndighedens eget systemnavn.<br>(Myndigheden skal sikre, at dette navn er unikt inden for myndigheden.<br>Hvis systemnavnet ikke er unikt inden for myndigheden, vil der være risiko for utilsigtede overskrivninger.)<br>(Maksimalt 20 tegn.) | Nemrefusion |
+| `Afsender-CVR` | ✓ | CVR-nummer | CVR-nummeret for den myndighed, der er registreret som afsender på informationen | 10150817 |
+| `Afsendernavn` | ✓ | Tekst | Angiver navnet på den myndighed, der vises som afsender af informationen i Mit Virk.<br>(Maksimalt 200 tegn.) | Erhvervsstyrelsen |
+| `Modtager` | ✓ | Modtager | Angiver hvilken virksomhed informationen er tiltænkt. | `cvr`: 30004000 |
+| `Titel` | ✓ | Tekst | Tilladelsens titel<br>(Maksimalt 70 tegn.) | Fællesskabstilladelse (B654321) |
+| `Visningsperiode` |  | Visningsperiode | Angiver perioden, hvor informationen skal vises i Mit Virk. Hvis perioden ikke er angivet, vises informationen fra det tidspunkt, hvor informationen oprettes og til "for evigt". | `fra`: 2025-01-01T12:00:00Z<br>`til`: 2026-01-01T12:00:00Z |
+| `Beskrivelse` |  | Tekst | Brugervendt tekst, der beskriver tilladelsen. Teksten kan indeholde links og afsnitsskift.<br>(Maksimalt 1000 tegn.) | Dette er en tekst med et &#91;link&#93;(https&#58;//www.eksempel.dk) og et afsnitsskift.<br><br>Her er et nyt afsnit. |
+| `Handlingslink` |  | Link | Link til den primære handling, som kan udføres i forbindelse med tilladelsen. Linket består af en url og en linktekst. | `url`: https&#58;//example.com/indberetning/<br>`linktekst`: Gå til indberetning |
+| `Andre links` |  | Liste af Link | Hvis der er behov for at linke til andet end den primære handling, så kan man tilføje et eller flere andre links. Hvert link består af en url og en linktekst. | - Link 1:<br>&nbsp;&nbsp;&nbsp;`url`: https&#58;//www.eksempel.dk/goer-noget-andet/<br>&nbsp;&nbsp;&nbsp;`linktekst`: Gør noget andet<br>- Link 2:<br>&nbsp;&nbsp;&nbsp;`url`: https&#58;//www.eksempel.dk/goer-noget-tredje/<br>&nbsp;&nbsp;&nbsp;`linktekst`: Gør noget tredje |
+| `Referencenummer` |  | Referencenummer | Myndighedens egen reference til informationen. Denne vises til brugeren i Mit Virk, så brugeren kan referere til den i forbindelse med eventuelle henvendelser direkte til myndigheden.  Referencen består af en ledetekst og et id. | `ledetekst`: Tilladelsesnummer<br>`id`: T12345 |
+| `Gyldig-fra-tidspunkt` |  | Tidspunkt | Dato og klokkeslæt for, hvornår tilladelsen er gyldig fra. | 2025-06-06T12:00:00Z |
+| `Udløbstidspunkt` |  | Tidspunkt | Dato og klokkeslæt for, hvornår tilladelsen holder op med at være gyldig. | 2025-06-06T12:00:00Z |
+| `Påmindelse-om-fornyelse-tidspunkt` |  | Tidspunkt | Dato og klokkeslæt for, hvornår myndigheden ønsker at påminde virksomheden, om at tilladelsen bør fornyes. På dette tidspunkt skifter tilladelsen status fra 'Gyldig' til 'Kan fornyes'. Hvis feltet ikke er sat, vil tilladelsen aldrig skifte status til 'Kan fornyes'. | 2025-06-06T12:00:00Z |
+| `Bekræftede kopier` |  | Liste af string | En liste af id'er for de bekræftede kopier, som findes til hovedtilladelsen. | - Tekst 1:<br>&nbsp;&nbsp;&nbsp;Bus universal Kopi 90321<br>- Tekst 2:<br>&nbsp;&nbsp;&nbsp;Bus universal Kopi 90322 |
+| `Redigér-bekræftede-kopier-link` |  | Link | Angiver link, der vises på en given informationstype. Et link består af en url og en linktekst. | `url`: https&#58;//example.com/indberetning/<br>`linktekst`: Gå til indberetning |
+| `Transportledere` |  | Liste af string | Liste af navne på den eller de transportledere, der er tilknyttet tilladelsen. | - Tekst 1:<br>&nbsp;&nbsp;&nbsp;Hans Hansen<br>- Tekst 2:<br>&nbsp;&nbsp;&nbsp;Hanne Hansdottir |
+| `Redigér-transportledere-link` |  | Link | Link til at redigere listen af transportledere for tilladelsen. Linket består af en url og en linktekst. | `url`: https&#58;//example.com/indberetning/<br>`linktekst`: Gå til indberetning |
+
+</details>
+
+<details>
+<summary><span style="font-size: 1.3em;">Gods (Lastbil)-tilladelser</span></summary>
+
+| Felt | Påkrævet | Type | Beskrivelse | Eksempel |
+|---|:---:|---|---|---|
+| `Id` | ✓ | Tekst | Myndighedens eget id for informationen.<br>(Myndigheden skal sikre, at dette id er unikt inden for myndigheden og inden for informationstypen.<br>Hvis id'et ikke er unikt inden for myndigheden og inden for informationstypen, vil der være risiko for utilsigtede overskrivninger.)<br>(Maksimalt 100 tegn.) | INFO-550e8400-e29b-41d4-a716-4466 |
+| `Systemnavn` | ✓ | Tekst | Myndighedens eget systemnavn.<br>(Myndigheden skal sikre, at dette navn er unikt inden for myndigheden.<br>Hvis systemnavnet ikke er unikt inden for myndigheden, vil der være risiko for utilsigtede overskrivninger.)<br>(Maksimalt 20 tegn.) | Nemrefusion |
+| `Afsender-CVR` | ✓ | CVR-nummer | CVR-nummeret for den myndighed, der er registreret som afsender på informationen | 10150817 |
+| `Afsendernavn` | ✓ | Tekst | Angiver navnet på den myndighed, der vises som afsender af informationen i Mit Virk.<br>(Maksimalt 200 tegn.) | Erhvervsstyrelsen |
+| `Modtager` | ✓ | Modtager | Angiver hvilken virksomhed informationen er tiltænkt. | `cvr`: 30004000 |
+| `Titel` | ✓ | Tekst | Tilladelsens titel<br>(Maksimalt 70 tegn.) | ADR-tilladelse - YE54451 |
+| `Visningsperiode` |  | Visningsperiode | Angiver perioden, hvor informationen skal vises i Mit Virk. Hvis perioden ikke er angivet, vises informationen fra det tidspunkt, hvor informationen oprettes og til "for evigt". | `fra`: 2025-01-01T12:00:00Z<br>`til`: 2026-01-01T12:00:00Z |
+| `Beskrivelse` |  | Tekst | Brugervendt tekst, der beskriver tilladelsen. Teksten kan indeholde links og afsnitsskift.<br>(Maksimalt 1000 tegn.) | Dette er en tekst med et &#91;link&#93;(https&#58;//www.eksempel.dk) og et afsnitsskift.<br><br>Her er et nyt afsnit. |
+| `Handlingslink` |  | Link | Link til den primære handling, som kan udføres i forbindelse med tilladelsen. Linket består af en url og en linktekst. | `url`: https&#58;//example.com/indberetning/<br>`linktekst`: Gå til indberetning |
+| `Andre links` |  | Liste af Link | Hvis der er behov for at linke til andet end den primære handling, så kan man tilføje et eller flere andre links. Hvert link består af en url og en linktekst. | - Link 1:<br>&nbsp;&nbsp;&nbsp;`url`: https&#58;//www.eksempel.dk/goer-noget-andet/<br>&nbsp;&nbsp;&nbsp;`linktekst`: Gør noget andet<br>- Link 2:<br>&nbsp;&nbsp;&nbsp;`url`: https&#58;//www.eksempel.dk/goer-noget-tredje/<br>&nbsp;&nbsp;&nbsp;`linktekst`: Gør noget tredje |
+| `Referencenummer` |  | Referencenummer | Myndighedens egen reference til informationen. Denne vises til brugeren i Mit Virk, så brugeren kan referere til den i forbindelse med eventuelle henvendelser direkte til myndigheden.  Referencen består af en ledetekst og et id. | `ledetekst`: Tilladelsesnummer<br>`id`: T12345 |
+| `Gyldig-fra-tidspunkt` |  | Tidspunkt | Dato og klokkeslæt for, hvornår tilladelsen er gyldig fra. | 2025-06-06T12:00:00Z |
+| `Udløbstidspunkt` |  | Tidspunkt | Dato og klokkeslæt for, hvornår tilladelsen holder op med at være gyldig. | 2025-06-06T12:00:00Z |
+| `Påmindelse-om-fornyelse-tidspunkt` |  | Tidspunkt | Dato og klokkeslæt for, hvornår myndigheden ønsker at påminde virksomheden, om at tilladelsen bør fornyes. På dette tidspunkt skifter tilladelsen status fra 'Gyldig' til 'Kan fornyes'. Hvis feltet ikke er sat, vil tilladelsen aldrig skifte status til 'Kan fornyes'. | 2025-06-06T12:00:00Z |
+| `Bekræftede kopier` |  | Liste af string | En liste af id'er for de bekræftede kopier, som findes til hovedtilladelsen. | - Tekst 1:<br>&nbsp;&nbsp;&nbsp;Gods universal Kopi 90321<br>- Tekst 2:<br>&nbsp;&nbsp;&nbsp;Gods universal Kopi 90322 |
+| `Redigér-bekræftede-kopier-link` |  | Link | Angiver link, der vises på en given informationstype. Et link består af en url og en linktekst. | `url`: https&#58;//example.com/indberetning/<br>`linktekst`: Gå til indberetning |
+| `Transportledere` |  | Liste af string | Liste af navne på den eller de personer, som er transportledere for tilladelsen. | - Tekst 1:<br>&nbsp;&nbsp;&nbsp;Hans Hansen<br>- Tekst 2:<br>&nbsp;&nbsp;&nbsp;Hanne Hansdottir |
+| `Redigér-transportledere-link` |  | Link | Link til at redigere listen af transportledere for tilladelsen. Linket består af en url og en linktekst. | `url`: https&#58;//example.com/indberetning/<br>`linktekst`: Gå til indberetning |
+
+</details>
+
+### Undertyperne
+
+Det gælder for undertyperne som for informationstyperne, at de består af andre undertyper og/eller af simple felter, samt at nogle felter er påkrævede, mens andre er valgfri.<br>Tabellerne nedenfor angiver, hvilke undertyper og/eller simple typer de enkelte undertyper består af.
+
+<details>
+<summary><span style="font-size: 1.3em;">Modtager</span></summary>
+
+Angiver hvilken virksomhed informationen er tiltænkt.
+
+| Felt | Påkrævet | Type | Beskrivelse | Eksempel |
+|---|:---:|---|---|---|
+| `CVR` | ✓ | CVR-nummer | Et CVR-nummer (består af 8 cifre). | 10150817 |
+| `Adgangsbegrænsning` |  | Liste af object | Giver mulighed for at angive adgangsbegrænsninger for informationen.<br>Adgangsbegrænsingen er struktureret som en DNF (Disjunktiv Normalform).<br>De privilegier der angives, skal matche de privilegier, som brugeren har via MitID Erhverv, som er delt med Virk. | - object 1:<br>&nbsp;&nbsp;&nbsp;`privilegier`: urn:dk:virk:read |
+
+</details>
+
+<details>
+<summary><span style="font-size: 1.3em;">Visningsperiode</span></summary>
+
+Angiver perioden, hvor informationen skal vises i Mit Virk. Hvis perioden ikke er angivet, vises informationen fra det tidspunkt, hvor informationen oprettes og til "for evigt".
+
+| Felt | Påkrævet | Type | Beskrivelse | Eksempel |
+|---|:---:|---|---|---|
+| `Fra` |  | Tidspunkt | Dato og klokkeslæt for, hvornår informationen skal vises fra. Hvis den ikke er sat, vises informationen fra den oprettes. Fra-tidspunkt skal være før Til-tidspunkt. | 2025-06-06T12:00:00Z |
+| `Til` |  | Tidspunkt | Dato og klokkeslæt for, hvornår informationen skal vises til. Hvis den ikke er sat, vises informationen til "for evigt". Til-tidspunkt skal være efter Fra-tidspunkt. | 2025-06-06T12:00:00Z |
+
+</details>
+
+<details>
+<summary><span style="font-size: 1.3em;">Referencenummer</span></summary>
+
+Myndighedens egen reference til informationen. Denne vises til brugeren i Mit Virk, så brugeren kan referere til den i forbindelse med eventuelle henvendelser direkte til myndigheden.  Referencen består af en ledetekst og et id.
+
+| Felt | Påkrævet | Type | Beskrivelse | Eksempel |
+|---|:---:|---|---|---|
+| `Id` | ✓ | Tekst | Id'et for den reference, som myndigheden anvender.<br>(Maksimalt 100 tegn.) | X26-AA-11-BB |
+| `Referencenummer-navn` | ✓ | Tekst | Navnet for eller beskrivelsen af den reference, som myndigheden anvender.<br>(Maksimalt 30 tegn.) | Sagsnummer |
+
+</details>
+
+<details>
+<summary><span style="font-size: 1.3em;">Link</span></summary>
+
+Angiver link, der vises på en given informationstype. Et link består af en url og en linktekst.
+
+| Felt | Påkrævet | Type | Beskrivelse | Eksempel |
+|---|:---:|---|---|---|
+| `URL` | ✓ | Tekst | (Maksimalt 2048 tegn.) | https&#58;//example.com/indberetning/ |
+| `Linktekst` | ✓ | Tekst | (Maksimalt 50 tegn.) | Gå til indberetning |
+
+</details>
+
+<details>
+<summary><span style="font-size: 1.3em;">Tidspunkt</span></summary>
+
+*Tidspunkt* er typen: _Tekst_.
+Et tidsstempel i ISO-8601 format, UTC tid.
+
+</details>
+
+<details>
+<summary><span style="font-size: 1.3em;">Part</span></summary>
+
+*Part* er typen: _Tekst_.
+Angiver hvilken part, en sag afventer handling fra. (Kan kun angives som VIRKSOMHED, MYNDIGHED eller TREDJEPART)
+
+</details>
