@@ -1,5 +1,3 @@
-# Teknisk guide til aflevering af data
-
 ## Introduktion
 
 Denne guide beskriver, hvad du som udvikler i en myndighed skal gøre for at kunne aflevere ("pushe") data til Mit Virk. Guiden gennemgår de fire trin, der samlet udgør integrationen:
