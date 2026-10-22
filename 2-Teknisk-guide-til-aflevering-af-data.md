@@ -98,7 +98,7 @@ Når I har hentet et adgangstoken fra Sector9, skal det sendes med som `Authoriz
 **Bemærk**, at der er implementeret rate-limiting for kald til service-rest. Dette betyder at man i sin klient skal forvente returkode 429 og reagere på denne, jævnfør dokumentation. Pt. anbefales det at holde kald-raten til under 20 kald i sekundet for alle `PUT`- og `DELETE`-kald, samt 1 kald i sekundet for `/eksport`-endpointet.
 
 Payloads bliver valideret (f.eks. længder, typer og påkrævede felter). Går alt godt, svarer servicen med en `200` og den oprettede/opdaterede sag, frist, tilladelse eller autorisation. Dokumentation af alle endpoints inklusiv eksempler på payloads og svar findes i vores Swagger UI:
-[https://api.virk.dk/vo/openapi/](https://api.virk.dk/vo/openapi).
+[https://api.virk.dk/vo/openapi/](https://api.pilot.virk.dk/vo/openapi/).
 
 For at kunne afprøve kaldene i Swagger skal I trykke på **Authorize** og angive jeres adgangstoken (`Bearer <access_token>`), som beskrevet i [afsnit 3](#3-hent-et-adgangstoken-fra-sector9).
 
