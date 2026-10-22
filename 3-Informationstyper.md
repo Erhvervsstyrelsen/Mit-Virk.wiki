@@ -1,5 +1,5 @@
 ## Introduktion til informationstyper på Mit Virk
-> **Denne introduktion er målrettet forretningspersoner i myndigheder, der ønsker at udstille data på Mit Virk.**<br>Dokumentationen omkring krav til opsætning findes under: [Teknisk guide til aflevering af data](2-Teknisk-guide-til-aflevering-af-data).<br>Den tekniske dokumentation omkring datamodellen kan findes her: [https://api.virk.dk/vo/openapi/](https://api.dev2.virk.dk/vo/openapi/?urls.primaryName=V2).
+> **Denne introduktion er målrettet forretningspersoner i myndigheder, der ønsker at udstille data på Mit Virk.**<br>Dokumentationen omkring krav til opsætning findes under: [Teknisk guide til aflevering af data](2-Teknisk-guide-til-aflevering-af-data).<br>Den tekniske dokumentation omkring datamodellen kan findes her: [https://api.virk.dk/vo/openapi/](https://api.pilot.virk.dk/vo/openapi/).
 
 På Virk kan myndigheder udstille vigtige oplysninger, der er relevante for den enkelte virksomheds drift. Når myndighederne udstiller data på Virk, kan virksomhederne hurtigt få et overblik over, hvad de skal gøre for at leve op til krav fra myndighederne og de kan let handle på det.
 
