@@ -1,5 +1,5 @@
-## Introduktion til datatyper på Virk
-> **Denne dokumentation er ikke tiltænkt udviklere!** Den tekniske dokumentation kan findes på: [https://api.virk.dk/vo/openapi/](https://api.virk.dk/vo/openapi/).
+## Introduktion til informationstyper på Mit Virk
+> **Denne introduktion er målrettet forretningspersoner i myndigheder, der ønsker at udstille data på Mit Virk.<br>**Dokumentationen omkring krav til opsætning findes under: [Teknisk guide til aflevering af data](Teknisk-guide-til-aflevering-af-data).<br>Den tekniske dokumentation omkring datamodellen kan findes her: [https://api.virk.dk/vo/openapi/](https://api.dev2.virk.dk/vo/openapi/?urls.primaryName=V2).
 
 På Virk kan myndigheder udstille vigtige oplysninger, der er relevante for den enkelte virksomheds drift. Når myndighederne udstiller data på Virk, kan virksomhederne hurtigt få et overblik over, hvad de skal gøre for at leve op til krav fra myndighederne og de kan let handle på det.
 
@@ -27,11 +27,11 @@ Der findes en række forskellige typer under fællesbetegnelsen "Tilladelser". D
 Inden for alle fem kategorier får virksomheden relevant information om for eksempel tilladelsens gyldighedsdatoer, påmindelser om fornyelse, links til fornyelse og – hvor det er relevant – oplysninger om ansvarlige personer eller kopier af godkendte dokumenter.
 
 Der kan tilføjes flere kategorier til Virks model for dataudstillingen, i takt med at myndighederne ønsker at udstille flere tilladelser og beviser.
-## Felter og undertyper
+## Alle felter og undertyper i informationstyperne
 
 De tre overordnede informationstyper er bygget op af en række undertyper og simple felter, som tilsammen udgør hver enkelt informationstype.<br>Nogle felter og undertyper er unikke for en given informationstype, mens andre går igen på tværs af flere informationstyper.<br>Både informationstyperne og undertyperne er beskrevet skematisk nedenfor.
 
-For alle informationstyperne gælder det, at nogle felter er påkrævede, mens andre er valgfri.<br>Tabellerne nedenfor angiver, hvilke undertyper og/eller simple typer de enkelte informationstyper består af. 
+For alle informationstyperne gælder det, at nogle felter er påkrævede, mens andre er valgfri.<br>Tabellerne nedenfor angiver, hvilke undertyper og/eller simple felter de enkelte informationstyper består af. 
 
 ### Informationstyperne
 <details>
@@ -200,7 +200,7 @@ For alle informationstyperne gælder det, at nogle felter er påkrævede, mens a
 
 ### Undertyperne
 
-Det gælder for undertyperne som for informationstyperne, at de består af andre undertyper og/eller af simple felter, samt at nogle felter er påkrævede, mens andre er valgfri.<br>Tabellerne nedenfor angiver, hvilke undertyper og/eller simple typer de enkelte undertyper består af.
+Det gælder for undertyperne som for informationstyperne, at de består af andre undertyper og/eller af simple felter, samt at nogle felter er påkrævede, mens andre er valgfri.<br>Tabellerne nedenfor angiver, hvilke undertyper og/eller simple felter de enkelte undertyper består af.
 
 <details>
 <summary><span style="font-size: 1.3em;">Modtager</span></summary>
@@ -210,7 +210,7 @@ Angiver hvilken virksomhed informationen er tiltænkt.
 | Felt | Påkrævet | Type | Beskrivelse | Eksempel |
 |---|:---:|---|---|---|
 | `CVR` | ✓ | CVR-nummer | Et CVR-nummer (består af 8 cifre). | 10150817 |
-| `Adgangsbegrænsning` |  | Liste af object | Giver mulighed for at angive adgangsbegrænsninger for informationen.<br>Adgangsbegrænsingen er struktureret som en DNF (Disjunktiv Normalform).<br>De privilegier der angives, skal matche de privilegier, som brugeren har via MitID Erhverv, som er delt med Virk. | - object 1:<br>&nbsp;&nbsp;&nbsp;`privilegier`: urn:dk:virk:read |
+| `Adgangsbegrænsning` |  | Liste af object | Giver mulighed for at angive adgangsbegrænsninger for informationen.<br>Adgangsbegrænsningen er struktureret som en DNF (Disjunktiv Normalform).<br>De privilegier der angives, skal matche de privilegier, som brugeren har via MitID Erhverv, som er delt med Virk. | - object 1:<br>&nbsp;&nbsp;&nbsp;`privilegier`: urn:dk:virk:read |
 
 </details>
 

@@ -122,5 +122,5 @@ Kontakt Virk Myndighedsteam på VIRKmyndighedsteam@erst.dk for mere information.
 
 ## Se også
 
-- [Informationstyper](Informationstyper)
-- [Overblik](Overblik)
+- [Overblik](1-Overblik)
+- [Informationstyper](2-Informationstyper)
