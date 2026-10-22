@@ -1,4 +1,4 @@
-# Introduktion til datatyper på Virk
+## Introduktion til datatyper på Virk
 > **Denne dokumentation er ikke tiltænkt udviklere!** Den tekniske dokumentation kan findes på: [https://api.virk.dk/vo/openapi/](https://api.virk.dk/vo/openapi/).
 
 På Virk kan myndigheder udstille vigtige oplysninger, der er relevante for den enkelte virksomheds drift. Når myndighederne udstiller data på Virk, kan virksomhederne hurtigt få et overblik over, hvad de skal gøre for at leve op til krav fra myndighederne og de kan let handle på det.
@@ -10,11 +10,11 @@ Når virksomhederne logger sig på Virk, finder de data, som indtil videre er fo
 - Tilladelser (består af flere forskellige typer tilladelser)
 
 Virks model for dataudstillingen sikrer, at informationerne kan præsenteres ensartet og transparent, og at virksomhederne får let adgang til handling via links til myndighedernes selvbetjeningsløsninger.
-## Informationstypen "Frister"
+### Informationstypen "Frister"
 "Frister" handler om deadlines. Med denne information fortæller myndigheden, at der er en kommende deadline, som virksomheden skal overholde. Fristen kan for eksempel handle om, at virksomheden skal indberette nogle oplysninger inden en bestemt dato.<br>Informationen om frister omfatter typisk en beskrivelse af opgaven, selve tidsfristen og et link til, hvor man kan efterkomme kravet eller læse mere.
-## Informationstypen "Sager"
+### Informationstypen "Sager"
 "Sager" dækker over sager, som virksomheden har i gang hos myndigheden, for eksempel afgørelser på en ansøgning fra virksomheden. Virksomhederne kan følge status på deres sager og se, om de selv eller myndigheden har bolden. Virksomheden har eventuelt adgang til at handle på sagen via links til myndighedens selvbetjeningsløsninger, for eksempel ved at uploade dokumenter.
-## Informationstyper vedrørende "Tilladelser"
+### Informationstyper vedrørende "Tilladelser"
 
 Der findes en række forskellige typer under fællesbetegnelsen "Tilladelser". Det omfatter autorisationer, certifikater, licenser med mere, som en virksomhed skal have for at kunne udføre bestemte opgaver eller være lovligt på markedet. Virk viser indtil videre tilladelser inden for fem kategorier:
 
