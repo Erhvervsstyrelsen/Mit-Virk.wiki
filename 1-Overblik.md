@@ -1,4 +1,5 @@
-Welcome to the Mit-Virk wiki!
+Velkommen til Mit Virk wiki.
+
 
 Her kan du læse om:
 * [Teknisk guide til aflevering af data](2-Teknisk-guide-til-aflevering-af-data)
